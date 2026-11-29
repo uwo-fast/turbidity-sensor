@@ -1,6 +1,6 @@
 # The C library and its tools
 
-A portable, stateless C11 library. It models a TSW-10 or TST-10 head from the manufacturer's curves
+A portable, stateless C99 library. It models a TSW-10 or TST-10 head from the manufacturer's curves
 and estimates turbidity from a reading, using a per-unit trim, gain and offset. A command-line tool
 solves for those three parameters from three reference points. `turbidity_stream` replays a logged
 CSV through the model.

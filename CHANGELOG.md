@@ -12,6 +12,12 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The Zenodo concept DOI, 10.5281/zenodo.24616962, in `CITATION.cff` and as a README badge.
   v0.6.0 is the first archived release (#76).
 
+### Changed
+
+- The CMake build compiles the library, tools, examples and tests as strict C99 (`-std=c99`, no
+  compiler extensions). It used the compiler's default standard. `docs/library.md` now calls the
+  library C99, as CONTRIBUTING.md does (#82).
+
 ### Fixed
 
 - `CITATION.cff` gives the author as Cameron K. Brooks, the form used in the other projects.
