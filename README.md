@@ -88,9 +88,10 @@ Copyright © 2025–2026 Cameron Brooks.
 This project is free software: you may redistribute it and/or modify it under the
 terms of the GNU General Public License as published by the Free Software
 Foundation, either version 3 of the License, or (at your option) any later version.
-Hardware design files and the outputs generated from them are instead licensed
-under [CERN-OHL-S-2.0](LICENSES/CERN-OHL-S-2.0.txt). The exception is the sampler
-case, which includes GPL libraries and remains GPL-3.0-or-later. The bench and
+The parametric CAD source (`.scad`) is also licensed under
+[CERN-OHL-S-2.0](LICENSES/CERN-OHL-S-2.0.txt), and the geometry generated from it
+under CERN-OHL-S-2.0 alone. The exception is the sampler case, which includes GPL
+libraries, so its source and geometry remain GPL-3.0-or-later only. The bench and
 calibration data are licensed under [CC-BY-4.0](LICENSES/CC-BY-4.0.txt). See
 [`LICENSING.md`](LICENSING.md) for what applies where, including the third-party
 datasheets and standards that this repository does not license. The organization
