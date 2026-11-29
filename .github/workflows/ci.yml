@@ -70,6 +70,9 @@ jobs:
       - name: Check the sampler case's fits
         run: just check-sampler-case
 
+      - name: Check the adapter case's fits
+        run: just check-adapter-case
+
   arduino-compile:
     runs-on: ubuntu-24.04
     steps:

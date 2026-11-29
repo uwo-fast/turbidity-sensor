@@ -49,6 +49,10 @@ scad-setup:
 check-sampler-case:
     OPENSCADPATH={{justfile_directory()}}/.scadman/env scripts/check-sampler-case.sh
 
+# Fail when the adapter case stops fitting its board, plugs, switch, screws or nuts
+check-adapter-case:
+    scripts/check-adapter-case.sh
+
 # Render the pictures in hardware/sampler-case/views.tsv to build/figures: all, or `just render 'case_*'`
 render filter="*":
     OPENSCADPATH={{justfile_directory()}}/.scadman/env scripts/render-views.sh "{{filter}}"
@@ -62,6 +66,11 @@ tube-case:
     openscad --export-format binstl -D 'part="base"' -D 'orient="print"' -o hardware/tube-case/base.stl hardware/tube-case/tube_case.scad
     openscad --export-format binstl -D 'part="lid"' -D 'orient="print"' -o hardware/tube-case/lid.stl hardware/tube-case/tube_case.scad
     openscad --export-format binstl -o hardware/tst-flange/flange.stl hardware/tst-flange/flange.scad
+
+# Export the adapter case STLs from the OpenSCAD source
+adapter-case:
+    openscad --export-format binstl -D 'part="base"' -D 'orient="print"' -o hardware/adapter-case/base.stl hardware/adapter-case/adapter_case.scad
+    openscad --export-format binstl -D 'part="lid"' -D 'orient="print"' -o hardware/adapter-case/lid.stl hardware/adapter-case/adapter_case.scad
 
 # Compile both Arduino examples for every board in their platformio.ini
 arduino:
