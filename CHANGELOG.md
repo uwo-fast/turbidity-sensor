@@ -12,6 +12,11 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The Zenodo concept DOI, 10.5281/zenodo.24616962, in `CITATION.cff` and as a README badge.
   v0.6.0 is the first archived release (#76).
 
+### Fixed
+
+- `CITATION.cff` gives the author as Cameron K. Brooks, the form used in the other projects.
+  The v0.6.0 Zenodo record shows Cameron Brooks.
+
 ## [0.6.0] - 2026-11-25
 
 ### Added
