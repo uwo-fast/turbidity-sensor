@@ -102,9 +102,7 @@ floor_t = 1.2;    // under the relief
 roof_t = 1.2;     // over the connector
 min_wall = 0.8;   // minimum thickness for any of them
 corner_r = 4;
-// The case overhangs the neighbouring ports' flanges. The neck holds it 1 mm over their tops, the
-// least air that open-source-bioreactor's lid keeps between two flanges (lid_flange_gap).
-neck_h = 1;
+neck_h = 1;       // the case overhangs the neighbouring ports' flanges; the neck holds it 1 mm over their tops
 neck_r = foot_neck_r; // the foot flange continues straight up into the skirt
 // A skirt from the neck out to the outline, formed as the hull of the two, so the underside slopes
 // into the neck instead of stepping. It faces up when the base prints upside down.
