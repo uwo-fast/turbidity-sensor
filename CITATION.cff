@@ -18,7 +18,7 @@ keywords:
   - arduino
 authors:
   - family-names: "Brooks"
-    given-names: "Cameron"
+    given-names: "Cameron K."
 version: "0.6.0"
 # The concept DOI, which resolves to the newest archived release. Each release also gets its own
 # version DOI on Zenodo.
