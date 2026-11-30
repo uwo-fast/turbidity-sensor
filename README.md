@@ -19,7 +19,8 @@ timed syringe actuator draws culture from the vessel through the tube for each r
   liquid line. [`hardware/sampler-case/`](hardware/sampler-case/README.md) mounts on a vessel port
   below the syringe actuator. [`hardware/probe/`](hardware/probe/) holds the measured board outline
   that both cases are sized from. [`docs/hardware.md`](docs/hardware.md#setups) lists the
-  enclosures and covers the wiring.
+  enclosures and covers the wiring. [`hardware/adapter-case/`](hardware/adapter-case/README.md)
+  encloses the SEN0189 adapter board between the head and the Arduino.
 - **Readout:** [`examples/arduino-multichannel/`](examples/arduino-multichannel/) streams raw
   readings from up to four heads. [`tools/`](tools/) captures, summarises and plots them.
 - **Sampler logger:** [`rig/pi/`](rig/pi/README.md) runs the syringe actuator

@@ -130,6 +130,8 @@ What this means in practice:
 - **Unused inputs:** an unconnected input does not read 0. It reads the charge left by
   the input sampled before it, so on the multichannel logger an empty `A3` follows `A2`.
   Ignore its column, or tie it to GND.
+- **Case:** [`hardware/adapter-case/`](../hardware/adapter-case/README.md) is a printed case
+  for the adapter, with both connectors reachable and the switch under a slot.
 
 ### Checking an adapter
 
