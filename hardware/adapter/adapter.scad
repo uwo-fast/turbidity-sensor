@@ -9,12 +9,11 @@
 // Frame: origin on the PCB centre, z = 0 at the PCB underside, +y toward the output connector,
 // -y toward the probe connector, whose plug enters from -y. The switch is at -x, the pot at +x.
 //
-// The dimensions come from photographs of one board on 5 mm dot-grid paper, rectified to the
-// grid (residual 0.09 mm rms), not from calipers. Sizes are read from the top face, which sits
-// above the paper, so they read slightly large; the outline and hole pattern are taken as the
-// round numbers they fit (28 x 39, holes 4 from each edge). Component envelopes are rounded up.
-// DFRobot gives only "38 x 28 x 10 mm" for the adapter. Remeasure with calipers and change the
-// numbers here; every case follows.
+// The mounting holes are measured with calipers: 3.2 across, 20 x 30 between centres. The rest
+// comes from photographs of one board on 5 mm dot-grid paper, rectified to the grid (residual
+// 0.09 mm rms), with the outline taken as the round numbers it fits (28 x 39) and the component
+// envelopes rounded up. DFRobot gives only "38 x 28 x 10 mm" for the adapter. Remeasure with
+// calipers and change the numbers here; every case follows.
 //
 // Use it with `use <adapter.scad>`:
 //   adapter(c)            the board and its components grown by c on every side
@@ -38,10 +37,11 @@ pcb_l = 39.0;
 pcb_t = 1.6;
 // PCB corner radius
 pcb_r = 2.0;
-// mounting holes, inset from each edge to their centres
-hole_inset = 4.0;
+// mounting holes: centre-to-centre spacing across (x) and along (y), centred on the board
+hole_dx = 20.0;
+hole_dy = 30.0;
 // plated mounting hole diameter
-hole_d = 3.1;
+hole_d = 3.2;
 // gold ring around each hole
 pad_d = 6.0;
 
@@ -83,7 +83,7 @@ tails = 2.0;
 
 function adapter_pcb() = [pcb_w, pcb_l, pcb_t, pcb_r];
 function adapter_holes() =
-  [for (sx = [-1, 1], sy = [-1, 1]) [sx * (pcb_w / 2 - hole_inset), sy * (pcb_l / 2 - hole_inset)]];
+  [for (sx = [-1, 1], sy = [-1, 1]) [sx * hole_dx / 2, sy * hole_dy / 2]];
 function adapter_pad_d() = pad_d;
 function adapter_output() = [-out_w / 2, out_w / 2, pcb_l / 2 - out_d, pcb_l / 2, pcb_t + out_h];
 function adapter_probe() =

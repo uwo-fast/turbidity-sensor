@@ -32,6 +32,9 @@ standoffs and pillars sit on the holes, and the windows, switch slot and LED hol
 parts. The standoffs clear the solder tails by `clr`, and the roof clears the tallest component by
 `clr`. The floor takes the height that `screw_len` leaves.
 
+For more room over the components, set `headroom_extra`: it raises the roof by that much, and the
+screws must be that much longer (`screw_len`).
+
 ## Mounting
 
 `mount` selects the flanges on the base:
@@ -59,11 +62,11 @@ parts. The standoffs clear the solder tails by `clr`, and the roof clears the ta
 
 ## Status
 
-- Not yet printed. The board dimensions in `../adapter/adapter.scad` come from photographs of one
-  board on 5 mm dot-grid paper, rectified to the grid, not from calipers. The outline and hole
-  pattern are taken as the round numbers they fit best: a 28 x 39 PCB with the holes 4 from each
-  edge (20 x 31 between centres). DFRobot gives the adapter as 38 x 28 x 10 mm. If the board
-  measures 38 long, set `pcb_l = 38` there; the holes follow.
+- Printed and fitted to a real board, at the default parameters and at `headroom_extra = 10`
+  (with M3 x 30 screws). The mounting holes are measured with calipers: 3.2 across,
+  20 x 30 between centres. The rest of `../adapter/adapter.scad` comes from photographs of one
+  board on 5 mm dot-grid paper, rectified to the grid: the outline is taken as 28 x 39, and the
+  component envelopes are rounded up. DFRobot gives the adapter as 38 x 28 x 10 mm.
 - The component envelopes are rounded up from the same photographs, and the heights are
   estimates: the output header (JST PH) 6.0, the probe header (JST XH) 7.5, the switch lever 5.5
   and the pot 5.0 above the PCB, with 2.0 of solder tails below it. `just check-adapter-case`

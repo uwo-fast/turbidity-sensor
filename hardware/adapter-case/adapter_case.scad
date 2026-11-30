@@ -43,6 +43,9 @@ wall = 2.0;
 roof_t = 2.0;
 // standoff diameter: it bears on the hole pad, so no wider than the pad less 2 * clr
 standoff_d = 5.2;
+// extra room above the tallest component, on top of clr; it makes the lid taller, and needs a
+// screw that much longer
+headroom_extra = 0; // [0:0.5:10]
 // lid pillar diameter: the pillars clamp the board on its hole pads
 pillar_d = 5.2;
 // switch slot: width (x) and how far it extends beyond the lever travel at each end (y)
@@ -82,9 +85,9 @@ out = adapter_output();
 probe = adapter_probe();
 lever = adapter_lever();
 // Heights, from the board: the standoffs clear the solder tails by clr, and the roof clears the
-// tallest component by clr. The floor takes what the screw length leaves.
+// tallest component by clr + headroom_extra. The floor takes what the screw length leaves.
 standoff_h = adapter_tails() + clr;
-headroom = max(out[4], probe[4], adapter_pot()[4], lever[2]) - pcb_t + clr;
+headroom = max(out[4], probe[4], adapter_pot()[4], lever[2]) - pcb_t + clr + headroom_extra;
 standoff_z = -standoff_h; // floor top
 ceil_z = pcb_t + headroom;
 top_z = ceil_z + roof_t;

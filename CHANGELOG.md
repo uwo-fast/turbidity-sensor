@@ -13,9 +13,10 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   v0.6.0 is the first archived release (#76).
 - A printed case for the SEN0189 adapter board, `hardware/adapter-case/`: base and lid held by
   M3 screws through the board's own holes, windows for both connectors, a recessed slot over the
-  A/D switch, and cable-tie or screw-ear flanges. The board model, `hardware/adapter/adapter.scad`,
-  is measured from photographs, not calipers, and the case is not yet printed.
-  `just check-adapter-case` checks its fits, in CI too.
+  A/D switch, and cable-tie or screw-ear flanges. `headroom_extra` makes the lid taller. The
+  board model, `hardware/adapter/adapter.scad`, has its mounting holes measured with calipers and
+  the rest from photographs. Printed and fitted to a real board. `just check-adapter-case` checks
+  its fits, in CI too.
 
 ### Changed
 
