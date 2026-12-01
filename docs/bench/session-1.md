@@ -276,7 +276,6 @@ Copy into `data/bench/<date>/notes.md`:
 ```markdown
 # Bench session 1: <date>
 
-- Operator:
 - Setup: tube / stock
 - Board and firmware (example and env):
 - Commit (`git rev-parse --short HEAD`):
