@@ -92,12 +92,13 @@ Same rig as run 1 (`../2026-11-05/notes.md`), with new printed parts.
     mid-depth;
   - at the low level the riser's end has 169.8 mm of cover (minimum 40);
   - each stroke still moves 2.6 mL of fresh culture past the beam.
-- **Cary, start sample:** taken at the start, read at 22:50.
+- **Cary, start sample:** drawn at 22:35 (nearest burst: 22:31:41, at 829.8) and read at 22:50.
+  - OD750, blanked and diluted with DI. A BG-11 blank made no noticeable difference (Cam).
   - Undiluted: 0.3017.
-  - 1:1: 0.1673 and 0.1687. Taken as ×2, that's 0.3346 and 0.3374, mean 0.336.
-  - The diluted pair is 11 % above the undiluted read. Still to confirm: the wavelength (750 nm as
-    in run 1?), the blank and diluent, the dilution factor, and when the sample was drawn.
-  - Start OD 0.30–0.34 until those are confirmed.
+  - 1:1 (equal volumes, ×2): 0.1673 and 0.1687, which gives 0.3346 and 0.3374, mean 0.336.
+  - **The two methods disagree by 11 %.** That's too much at this OD: in run 1 the Cary read low
+    only from about 0.7. The single undiluted read is the suspect. A fresh sample is to be read
+    twice undiluted and twice at 1:1.
 
 ## Run
 
