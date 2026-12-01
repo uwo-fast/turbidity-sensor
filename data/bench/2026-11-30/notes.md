@@ -96,9 +96,12 @@ Same rig as run 1 (`../2026-11-05/notes.md`), with new printed parts.
   - OD750, blanked and diluted with DI. A BG-11 blank made no noticeable difference (Cam).
   - Undiluted: 0.3017.
   - 1:1 (equal volumes, ×2): 0.1673 and 0.1687, which gives 0.3346 and 0.3374, mean 0.336.
-  - **The two methods disagree by 11 %.** That's too much at this OD: in run 1 the Cary read low
-    only from about 0.7. The single undiluted read is the suspect. A fresh sample is to be read
-    twice undiluted and twice at 1:1.
+  - **The two methods disagreed by 11 %.** That's too much at this OD: in run 1 the Cary read low
+    only from about 0.7.
+  - **Re-read about 23:30, same tube:** undiluted 0.3097 and 0.3103 (mean 0.3100); 1:1, ×2,
+    0.3054 and 0.3086 (mean 0.3070). The methods now agree within 1 %. The first 1:1 pair was off,
+    most likely in pipetting, and is excluded.
+  - **Start anchor: OD750 0.31 at 22:35,** against the burst at 22:31:41 (829.8).
 
 ## Run
 
