@@ -80,12 +80,19 @@ Same rig as run 1 (`../2026-11-05/notes.md`), with new printed parts.
   as the cross-check.
 - **At the start:** 831.8. That's an attenuation, −ln(831.8 / 853.8), of 0.026.
 - **Riser:** cut to the model's length for the 100 mm pocket lid at 4000 mL: 315.852 mm
-  (column-bioreactor `reactor.scad`, `reactor_on_100` in `just check`). Its open end is at mid-depth,
-  254.6 mm under the surface, and each stroke moves 2.6 mL of fresh culture past the beam. Cam:
-  "the .32 m or whatever the model calls for".
-- **Not yet recorded:**
-  - the BG-11 and inoculum volumes (planned: 3.8 L and 200 mL);
-  - the Cary readings of the inoculum and the column.
+  (column-bioreactor `reactor.scad`, `reactor_on_100` in `just check`). Cam: "the .32 m or
+  whatever the model calls for". The run is at 3.53 L, not 4.0 L; see Geometry below.
+- **Volumes:** 3.0 L BG-11 plus 530 mL inoculum, so 3.53 L at 15.0 %. The plan had 200 mL into
+  3.8 L (5 %). The professor advised 15 % to shorten the lag, so the culture reaches its plateau
+  within the 10–14 days.
+- **Geometry at 3.53 L:** from column-bioreactor `reactor.scad` with `culture_ml=3530`,
+  `pocket_depth_set=100` and `riser_l_set=315.852`, with no warnings:
+  - the culture stands 449.5 mm deep, with 85.5 mm of headspace;
+  - the riser's end is 254.6 mm off the floor and 194.8 mm under the surface, about 30 mm above
+    mid-depth;
+  - at the low level the riser's end has 169.8 mm of cover (minimum 40);
+  - each stroke still moves 2.6 mL of fresh culture past the beam.
+- **Cary:** a sample of the column was taken at the start, to be read.
 
 ## Run
 
