@@ -100,3 +100,8 @@ Same rig as run 1 (`../2026-11-05/notes.md`), with new printed parts.
   `~/rig-data/algae-run-2/`. It linked to the Nano at 22:15:54.
 - **22:16:41:** first burst `ok`, 831.0, SD 1.2, 305 rows, air 451.
 - **Power:** the Pi and the motor supply still share a strip.
+- **22:31:41 and 22:46:41:** `ok`, 829.8 (SD 84.8, a bubble or meniscus in a steady stretch) and
+  828.3.
+- **22:49:41:** `turbidity-view` restarted by Cam. It had read `data_dir` when it started on 11-29,
+  so it was showing the missing `algae-run-2-setup/summary.csv`. It now shows
+  `algae-run-2/summary.csv`. The rig itself was unaffected.
