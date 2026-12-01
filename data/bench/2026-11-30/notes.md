@@ -115,6 +115,15 @@ Same rig as run 1 (`../2026-11-05/notes.md`), with new printed parts.
   longer. From 12-01 a timer runs it 16 h on and 8 h off: on 08:00 (planned), off at midnight.
   The Cary draws follow the plan and are not taken within 90 min of the lamp coming on, so not
   before 09:30. Run 1's lamp-switch steps make these times matter for the analysis.
+- **First night (12-01, `summary.csv` up to 08:31:41 local).** All 42 bursts `ok`.
+  - **Lamp on (22:16–02:16):** 831.0 → 820.3, falling about 1 count per burst.
+  - **Lamp off:** a step down of 7.3 at once (820.3 at 02:16, 813.0 at 02:31:41). That matches the
+    size of run 1's lamp steps, so the black case hasn't removed them.
+  - **Dark (02:31–08:31):** rose 811 → 820. That isn't growth; settling or a recovery from the
+    step are possible.
+  - **Air level:** 451 → 419–427, approaching the low edge of the picker's band (406). If air falls
+    below 406, air stretches will count as culture.
+- **Lamp on at 08:40, 12-01,** by hand.
 - **22:49:41:** `turbidity-view` restarted by Cam. It had read `data_dir` when it started on 11-29,
   so it was showing the missing `algae-run-2-setup/summary.csv`. It now shows
   `algae-run-2/summary.csv`. The rig itself was unaffected.
