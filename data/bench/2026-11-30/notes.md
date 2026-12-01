@@ -92,7 +92,12 @@ Same rig as run 1 (`../2026-11-05/notes.md`), with new printed parts.
     mid-depth;
   - at the low level the riser's end has 169.8 mm of cover (minimum 40);
   - each stroke still moves 2.6 mL of fresh culture past the beam.
-- **Cary:** a sample of the column was taken at the start, to be read.
+- **Cary, start sample:** taken at the start, read at 22:50.
+  - Undiluted: 0.3017.
+  - 1:1: 0.1673 and 0.1687. Taken as ×2, that's 0.3346 and 0.3374, mean 0.336.
+  - The diluted pair is 11 % above the undiluted read. Still to confirm: the wavelength (750 nm as
+    in run 1?), the blank and diluent, the dilution factor, and when the sample was drawn.
+  - Start OD 0.30–0.34 until those are confirmed.
 
 ## Run
 
