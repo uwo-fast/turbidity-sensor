@@ -123,7 +123,15 @@ Same rig as run 1 (`../2026-11-05/notes.md`), with new printed parts.
     step are possible.
   - **Air level:** 451 → 419–427, approaching the low edge of the picker's band (406). If air falls
     below 406, air stretches will count as culture.
-- **Lamp on at 08:40, 12-01,** by hand.
+- **Lamp on at 08:40, 12-01,** by hand. 08:46:41 burst `ok`: 829.4, +10.1 on 08:31 (air level 435.7,
+  +16.4).
+- **The lamp steps come from the supply.** Per-minute means from `raw-20261201.csv`:
+  - **Lamp off, 02:30 → 02:31:** `vcc_mv` 4854 → 4743 (−111).
+  - **Lamp on, 08:39 → 08:41:** `vcc_mv` 4708 → 4848 (+140). Idle `a2` went 429.2 → 438.1 (+9)
+    between bursts, with the tube in air and the motor still.
+  - The lamp and the rig share one power strip. The head reads in step with the Nano's supply, as
+    run 1's 130 mV switch steps did. Fix: put the lamp on a separate strip or circuit.
+  - Steps already logged can be corrected from `vcc_mv`, which is in every row.
 - **22:49:41:** `turbidity-view` restarted by Cam. It had read `data_dir` when it started on 11-29,
   so it was showing the missing `algae-run-2-setup/summary.csv`. It now shows
   `algae-run-2/summary.csv`. The rig itself was unaffected.
