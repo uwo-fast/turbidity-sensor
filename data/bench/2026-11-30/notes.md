@@ -1,7 +1,7 @@
-# 2026-11-30: column run 2, setup
+# 2026-11-30: column run 2, setup and start
 
-Setup record for algae run 2. The plan is `docs/bench/algae-run-2-plan.md`. The culture goes in on
-2026-12-01. Times are local (EST, UTC−5).
+Record for algae run 2. The plan is `docs/bench/algae-run-2-plan.md`. Inoculated 2026-11-30 at
+about 22:07; the logger has run from 22:15:52. Times are local (EST, UTC−5).
 
 ## Rig
 
@@ -61,9 +61,35 @@ Same rig as run 1 (`../2026-11-05/notes.md`), with new printed parts.
 - **The lamp test from the plan** (3 × 30 min on and off in DI). Skipped by Cam's decision on
   2026-11-30. The steps seen at lamp switches in run 1 therefore remain unexplained going into run 2.
 
-## Before the culture goes in
+## Medium and inoculation
 
-- The riser's length, and how deep its end sits in the culture.
-- If possible, put the Pi on a different power strip from the motor supply and the lamp.
-- Start with `sudo systemctl enable --now turbidity-rig`, then check that the first burst in
-  `~/rig-data/algae-run-2/summary.csv` reads `ok`.
+`setup/medium/`: 5 bursts at a 60 s period, 22:06–22:11, all `ok`.
+
+| Time | Contents | Level | SD |
+| --- | --- | ---: | ---: |
+| 22:06:31 | BG-11 only | 853.8 | 6.7 |
+| 22:07:31 | Just after the inoculum went in | 829.8 | 7.6 |
+| 22:08:31 | Culture | 831.8 | 5.3 |
+| 22:09:31 | Culture | 831.8 | 30.2 |
+| 22:10:31 | Culture | 831.9 | 3.0 |
+
+- **Inoculation:** about 22:07, between the first two bursts (Cam: a minute or two after the
+  medium-only burst). Steady by the third burst.
+- **Clear in BG-11: 853.8,** one burst only, SD 6.7. BG-11 reads about 10 counts above DI here. In
+  run 1, BG-11 read 851–853. The fit uses the medium's clear reading, with DI's 843.4 (41 bursts)
+  as the cross-check.
+- **At the start:** 831.8. That's an attenuation, −ln(831.8 / 853.8), of 0.026.
+- **Riser:** cut to the model's length for the 100 mm pocket lid at 4000 mL: 315.852 mm
+  (column-bioreactor `reactor.scad`, `reactor_on_100` in `just check`). Its open end is at mid-depth,
+  254.6 mm under the surface, and each stroke moves 2.6 mL of fresh culture past the beam. Cam:
+  "the .32 m or whatever the model calls for".
+- **Not yet recorded:**
+  - the BG-11 and inoculum volumes (planned: 3.8 L and 200 mL);
+  - the Cary readings of the inoculum and the column.
+
+## Run
+
+- **22:15:52:** `turbidity-rig` enabled and started by Cam: a 900 s period, data in
+  `~/rig-data/algae-run-2/`. It linked to the Nano at 22:15:54.
+- **22:16:41:** first burst `ok`, 831.0, SD 1.2, 305 rows, air 451.
+- **Power:** the Pi and the motor supply still share a strip.
