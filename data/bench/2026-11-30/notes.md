@@ -1,0 +1,69 @@
+# 2026-11-30: column run 2, setup
+
+Setup record for algae run 2. The plan is `docs/bench/algae-run-2-plan.md`. The culture goes in on
+2026-12-01. Times are local (EST, UTC−5).
+
+## Rig
+
+Same rig as run 1 (`../2026-11-05/notes.md`), with new printed parts.
+
+- **Head:** A2 on the Nano's `a2`, through its SEN0189 adapter, as in run 1.
+- **Sampler case:** reprinted in black, with the tubes cut to size. The riser is longer than run 1's
+  22.5 cm. Length not yet recorded.
+- **Actuator:** the N20 on HAT terminal M4.
+- **Electronics:**
+  - Pi 4B with the Adafruit 2348 motor HAT at I²C `0x60`.
+  - Nano on the Pi's USB (CH340, `/dev/ttyUSB0`), running the multichannel logger at 20 ms. Its
+    header: `timestamp_ms,vcc_mv,adc_counts_a0,adc_counts_a1,adc_counts_a2,adc_counts_a3`.
+- **Power:** the Pi and the motor supply share one power strip.
+  - `vcc_mv` read 4834–4855 before the motor supply was plugged in, and 4654–4712 after it,
+    with the motor idle.
+  - During bursts it ran 4635–4732.
+- **Rig software:** `rig/pi/` from turbidity-sensor main at 0eea5c1, copied to the Pi on 2026-11-29.
+  This replaced the copy from 94aaa2a, which predates #66. The old files are on the Pi in
+  `~/rig/backup-94aaa2a/`.
+- **`rig.toml` for the run:** `main`'s, with `data_dir = "~/rig-data/algae-run-2"`.
+  - The rest as `main` has it: `a2`, M4, throttle 0.5 with a 1.0 kick for 1 s, a 900 s period, a
+    30 s start delay, 18.5 s bursts, and `air_reference` 466.
+  - sha256 `2c4c8da9…` on the Pi.
+  - The service `turbidity-rig` is disabled until the culture is in.
+
+## References
+
+- **Dark:** 0 counts, read by Cam at the bench, as before. Not logged here.
+- **Clear:** **843.4** counts.
+  - DI through the line with the case closed, from `setup/clear-ref/`: 41 bursts at a 60 s
+    period, 17:20–18:01. All read `ok`.
+  - 843.4 is the median of the last 30 bursts: SD 2.4, range 841.5–853.5, trend +1.5 counts over
+    30 min. The block medians of 10 bursts were 843.50, 843.22, 842.97 and 843.69.
+  - It replaces run 1's 854.1, which was taken with run 1's case.
+- **Air:** `air_reference` stays at 466, so the picker's air band is 406–526.
+  - Wet air read 433–447 in `setup/bursts-di/`, and 465–524 (median 508) in the 5
+    `setup/clear-ref/` bursts where air held still.
+  - The band covers both. 440 would have counted the 508–524 stretches as culture.
+
+## Tests (lid closed unless noted)
+
+| Time | Test | Result |
+| --- | --- | --- |
+| about 16:55 | `rig.py motor --throttle 0.5 --seconds 3`, lid open to watch the crank. The motor supply was unplugged, so it didn't move | `a2` flat at 453 |
+| about 16:57 | The same, with the motor supply on. Logged in `setup/motor-test-t050-3s.csv` | One draw and one return in 3 s. Water reached the syringe, seen by Cam. Water 846, air 444 |
+| 16:58–17:19 | 21 bursts in DI at a 60 s period (`setup/bursts-di/`) | All `ok`, 321–666 rows of water per burst (25 is the `thin` limit). The water level drifted 845.9 → 842.1 |
+| 17:20–18:01 | 41 bursts in DI at a 60 s period (`setup/clear-ref/`) | All `ok`. The water level held flat at about 843.4 |
+
+- **Air level:** 40 of the 62 DI bursts (4 + 36) found no air level: air never held still. Run 1c had none
+  in 325 of 939 bursts. The picker doesn't use that column.
+- **Between bursts:** the crank stops at random. The beam then reads water (about 843) or air
+  (about 444).
+
+## Not done
+
+- **The lamp test from the plan** (3 × 30 min on and off in DI). Skipped by Cam's decision on
+  2026-11-30. The steps seen at lamp switches in run 1 therefore remain unexplained going into run 2.
+
+## Before the culture goes in
+
+- The riser's length, and how deep its end sits in the culture.
+- If possible, put the Pi on a different power strip from the motor supply and the lamp.
+- Start with `sudo systemctl enable --now turbidity-rig`, then check that the first burst in
+  `~/rig-data/algae-run-2/summary.csv` reads `ok`.
