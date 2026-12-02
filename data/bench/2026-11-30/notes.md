@@ -132,6 +132,8 @@ Same rig as run 1 (`../2026-11-05/notes.md`), with new printed parts.
   - The lamp and the rig share one power strip. The head reads in step with the Nano's supply, as
     run 1's 130 mV switch steps did. Fix: put the lamp on a separate strip or circuit.
   - Steps already logged can be corrected from `vcc_mv`, which is in every row.
+  - **Decision (Cam, 12-01):** the lamp stays on the shared strip for the whole run, and nothing
+    is moved while the culture runs. The steps will be corrected in the analysis from `vcc_mv`.
 - **22:49:41:** `turbidity-view` restarted by Cam. It had read `data_dir` when it started on 11-29,
   so it was showing the missing `algae-run-2-setup/summary.csv`. It now shows
   `algae-run-2/summary.csv`. The rig itself was unaffected.
