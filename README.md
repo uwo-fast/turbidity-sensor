@@ -21,6 +21,8 @@ timed syringe actuator draws culture from the vessel through the tube for each r
   that both cases are sized from. [`docs/hardware.md`](docs/hardware.md#setups) lists the
   enclosures and covers the wiring. [`hardware/adapter-case/`](hardware/adapter-case/README.md)
   encloses the SEN0189 adapter board between the head and the Arduino.
+  [`hardware/nano-shield-case/`](hardware/nano-shield-case/README.md) holds an Arduino Nano on a
+  DFRobot Nano I/O shield.
 - **Readout:** [`examples/arduino-multichannel/`](examples/arduino-multichannel/) streams raw
   readings from up to four heads. [`tools/`](tools/) captures, summarises and plots them.
 - **Sampler logger:** [`rig/pi/`](rig/pi/README.md) runs the syringe actuator

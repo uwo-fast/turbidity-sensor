@@ -132,6 +132,8 @@ What this means in practice:
   Ignore its column, or tie it to GND.
 - **Case:** [`hardware/adapter-case/`](../hardware/adapter-case/README.md) is a printed case
   for the adapter, with both connectors reachable and the switch under a slot.
+  [`hardware/nano-shield-case/`](../hardware/nano-shield-case/README.md) is an open tray for a
+  Nano on a DFRobot Nano I/O shield (DFR0012), which takes the Gravity cables from above.
 
 ### Checking an adapter
 

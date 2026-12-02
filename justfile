@@ -53,6 +53,10 @@ check-sampler-case:
 check-adapter-case:
     scripts/check-adapter-case.sh
 
+# Fail when the Nano shield tray stops fitting its board, plugs, wires, screws or nuts
+check-nano-shield-case:
+    scripts/check-nano-shield-case.sh
+
 # Render the pictures in hardware/sampler-case/views.tsv to build/figures: all, or `just render 'case_*'`
 render filter="*":
     OPENSCADPATH={{justfile_directory()}}/.scadman/env scripts/render-views.sh "{{filter}}"
@@ -71,6 +75,10 @@ tube-case:
 adapter-case:
     openscad --export-format binstl -D 'part="base"' -D 'orient="print"' -o hardware/adapter-case/base.stl hardware/adapter-case/adapter_case.scad
     openscad --export-format binstl -D 'part="lid"' -D 'orient="print"' -o hardware/adapter-case/lid.stl hardware/adapter-case/adapter_case.scad
+
+# Export the Nano shield tray STL from the OpenSCAD source
+nano-shield-case:
+    openscad --export-format binstl -D 'part="tray"' -D 'orient="print"' -o hardware/nano-shield-case/tray.stl hardware/nano-shield-case/nano_shield_case.scad
 
 # Compile both Arduino examples for every board in their platformio.ini
 arduino:
