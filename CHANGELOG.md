@@ -17,6 +17,13 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   board model, `hardware/adapter/adapter.scad`, has its mounting holes measured with calipers and
   the rest from photographs. Printed and fitted to a real board. `just check-adapter-case` checks
   its fits, in CI too.
+- An open printed tray for the DFRobot Nano I/O shield (DFR0012) with its Nano,
+  `hardware/nano-shield-case/`: three M3 screws through the board's own holes into trapped nuts,
+  notches for the barrel jack, both screw terminals and the Nano's USB, a rim of settable height,
+  and cable-tie or screw-ear flanges. The board model, `hardware/nano-shield/nano_shield.scad`,
+  takes the outline and holes from the Arduino Uno and the parts from a product photograph, with
+  the jack position corrected from a fitted print. Printed and fitted to a real board.
+  `just check-nano-shield-case` checks its fits, in CI too.
 
 ### Changed
 

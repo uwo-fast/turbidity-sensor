@@ -73,6 +73,9 @@ jobs:
       - name: Check the adapter case's fits
         run: just check-adapter-case
 
+      - name: Check the Nano shield tray's fits
+        run: just check-nano-shield-case
+
   arduino-compile:
     runs-on: ubuntu-24.04
     steps:
