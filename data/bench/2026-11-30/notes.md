@@ -78,7 +78,12 @@ Same rig as run 1 (`../2026-11-05/notes.md`), with new printed parts.
 - **Clear in BG-11: 853.8,** one burst only, SD 6.7. BG-11 reads about 10 counts above DI here. In
   run 1, BG-11 read 851–853. The fit uses the medium's clear reading, with DI's 843.4 (41 bursts)
   as the cross-check.
-- **At the start:** 831.8. That's an attenuation, −ln(831.8 / 853.8), of 0.026.
+- **At the start:** 831.8.
+  - **Corrected 12-03:** the attenuation first logged here, 0.026, compared readings at two supply
+    voltages. The clear was read at 4712 mV (lamp off) and the culture at 4855 mV (lamp on, from
+    22:07:31). A lamp-on step adds about 10 counts, so the clear at 4855 mV is about 864 and the
+    starting attenuation about 0.038. Both clear references (BG-11 853.8, DI 843.4) are lamp-off
+    values. Correct for `vcc_mv` before fitting.
 - **Riser:** cut to the model's length for the 100 mm pocket lid at 4000 mL: 315.852 mm
   (column-bioreactor `reactor.scad`, `reactor_on_100` in `just check`). Cam: "the .32 m or
   whatever the model calls for". The run is at 3.53 L, not 4.0 L; see Geometry below.
@@ -137,3 +142,21 @@ Same rig as run 1 (`../2026-11-05/notes.md`), with new printed parts.
 - **22:49:41:** `turbidity-view` restarted by Cam. It had read `data_dir` when it started on 11-29,
   so it was showing the missing `algae-run-2-setup/summary.csv`. It now shows
   `algae-run-2/summary.csv`. The rig itself was unaffected.
+
+## Review, 12-03 23:55 (day 3)
+
+From `summary.csv` and the raw logs, 11-30 22:16 to 12-03 23:46.
+
+- **Bursts:** 295, of which 294 `ok` and 1 `aborted`. No gaps in the schedule, no service restarts.
+  Pi: 49 °C, not throttled, 15 % of the disk used, clock synced.
+- **Aborted burst, 12-03 10:46:** the Nano sent no rows for 3 s, the rig stopped the motor, and the link
+  came back 1.6 s later. The 11:01 burst was `ok`. Cause unknown; nothing in the kernel log.
+- **Culture:** 827 → 726 counts (2 h medians). Falling faster each day.
+- **The crank is slowing:** 2.82 → 3.54 s per turn, 26 % in 73 h (shortest autocorrelation period
+  per 4 h block). Run 1c slowed at about the same rate, 3.0 → 4.7 s over 6 days, and read `ok`
+  until its motor mount worked loose.
+- **Still rows per burst:** 308 → about 180 (`thin` is under 25). Liquid is in the beam about as long
+  as before, but the signal is noisier while it stands there. Cause not known.
+- **Air level:** as low as 410. The picker's air band ends at 406. Below that, air would count as
+  culture. The raw rows are kept, so the run can be re-picked with another `air_reference`.
+- **Lamp:** on 08:40, off 00:40 by the timer (from the `vcc_mv` steps).
