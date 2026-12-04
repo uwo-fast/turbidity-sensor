@@ -160,3 +160,5 @@ From `summary.csv` and the raw logs, 11-30 22:16 to 12-03 23:46.
 - **Air level:** as low as 410. The picker's air band ends at 406. Below that, air would count as
   culture. The raw rows are kept, so the run can be re-picked with another `air_reference`.
 - **Lamp:** on 08:40, off 00:40 by the timer (from the `vcc_mv` steps).
+- **Evaporation (Cam):** the air line has a prehumidifier, a flask of DI, and the culture level has held
+  steady. No top-ups so far, and none expected.
