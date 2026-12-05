@@ -162,3 +162,23 @@ From `summary.csv` and the raw logs, 11-30 22:16 to 12-03 23:46.
 - **Lamp:** on 08:40, off 00:40 by the timer (from the `vcc_mv` steps).
 - **Evaporation (Cam):** the air line has a prehumidifier, a flask of DI, and the culture level has held
   steady. No top-ups so far, and none expected.
+
+## Review, 12-05 10:50 (day 4.5)
+
+- **Bursts:** 434. All `ok` except 2 `aborted`, 12-03 10:46 and 12-05 10:46. No service restarts, Pi
+  healthy. Still rows per burst have held at about 180–200 since 12-03, and the air level hasn't
+  gone below 419.
+- **Culture:** 732 → about 675 since 12-03 22:00, still rising a little in the dark each night.
+- **The crank is slowing faster:** 3.54 s per turn at 12-03 18:30, 4.27 s at 12-05 06:30. That's
+  0.47 s/day, against 0.24 s/day over days 0–3, and 51 % slower than at the start (2.82 s). Run 1c
+  took 6 days to reach 4.7 s. Cause unknown. Plan: Cam checks the actuator. If nothing is loose,
+  raise `throttle` 0.5 → 0.6 (a `rig.toml` edit and a service restart) once the period passes
+  about 5.5 s, or at the first burst that isn't `ok`.
+- **A daily link drop at about 10:46:** 12-03 10:46:37, 12-04 10:46:57, 12-05 10:46:27. Each time the
+  Nano sent nothing for 3 s, the rig reconnected, and the Nano's clock restarted at 20 ms.
+  - `vcc_mv` held at 4813–4876 in the 5 s before each drop. Nothing in the kernel log.
+  - The Pi booted on 11-29 at 10:45. Its DHCP lease renews and the desktop panel runs a PackageKit
+    update check at 10:45:25 every day, about a minute before each drop. Those also ran on 12-01
+    and 12-02, when nothing dropped, so they aren't shown to be the cause.
+  - Run 1's daily 12:04 drop may be the same thing.
+  - Cost: one burst lost on 2 of the 3 days. Left as is for the run; investigate after.
