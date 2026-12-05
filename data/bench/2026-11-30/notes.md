@@ -182,3 +182,7 @@ From `summary.csv` and the raw logs, 11-30 22:16 to 12-03 23:46.
     and 12-02, when nothing dropped, so they aren't shown to be the cause.
   - Run 1's daily 12:04 drop may be the same thing.
   - Cost: one burst lost on 2 of the 3 days. Left as is for the run; investigate after.
+- **Actuator check (Cam, 12-05):** nothing loose; friction is the likely cause. Run 1c also ran at
+  0.5; run 1's 0.7–0.8 was with the earlier, higher-friction syringe.
+- **Decision (Cam, 12-05):** stay at `throttle` 0.5. Raise it to 0.6 only when a turn passes about
+  5.5 s or at the first burst that isn't `ok`, and log the time of the change.
