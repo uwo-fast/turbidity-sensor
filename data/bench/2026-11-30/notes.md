@@ -186,3 +186,6 @@ From `summary.csv` and the raw logs, 11-30 22:16 to 12-03 23:46.
   0.5; run 1's 0.7–0.8 was with the earlier, higher-friction syringe.
 - **Decision (Cam, 12-05):** stay at `throttle` 0.5. Raise it to 0.6 only when a turn passes about
   5.5 s or at the first burst that isn't `ok`, and log the time of the change.
+- **Check, 12-06 00:19:** since 12-05 10:47, 54 bursts, all `ok`, no new link drops. The culture
+  went 677 → 636. The fewest still rows was 92. The crank went 4.27 → 4.54 s per turn in 16 h
+  (about 0.4 s/day), so the 5.5 s trigger is about 2.4 days out.
