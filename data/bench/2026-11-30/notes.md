@@ -189,3 +189,5 @@ From `summary.csv` and the raw logs, 11-30 22:16 to 12-03 23:46.
 - **Check, 12-06 00:19:** since 12-05 10:47, 54 bursts, all `ok`, no new link drops. The culture
   went 677 → 636. The fewest still rows was 92. The crank went 4.27 → 4.54 s per turn in 16 h
   (about 0.4 s/day), so the 5.5 s trigger is about 2.4 days out.
+- **12-06 10:46:** no link drop. That burst read `ok` (635.0, 149 rows). So far: drops on 12-03, 12-04
+  and 12-05, none on 12-01, 12-02 or 12-06, while the 10:45:25 lease and update check run every day.
