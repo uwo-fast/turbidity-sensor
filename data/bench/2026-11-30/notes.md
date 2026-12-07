@@ -198,3 +198,24 @@ From `summary.csv` and the raw logs, 11-30 22:16 to 12-03 23:46.
   - Unproven: the refresh logs look the same on drop and no-drop days.
   - The fix is for after the run. Cam declined a `vmstat` capture during the run, so the Pi is left
     alone.
+
+## Cary samples to 12-06
+
+`cary-od750.csv`, from Cam's table: draw times, OD750 against a DI blank, three reads each, with
+DI dilution steps chosen to keep reads at about 0.2–0.27.
+
+- **11-30 22:30, 0.0339:** excluded. Cam: a different read, not the start sample. The start stays
+  OD 0.31, drawn 22:35.
+- **12-01 22:46:** read undiluted at 0.3864 and at 1:1 at 0.4176. The undiluted read is 7.5 % lower,
+  so 0.39 is already outside the Cary's linear range. Dilute from about 0.3.
+- **Against the sensor** (preliminary, for checking only):
+  - Each draw time is matched to the mean of its nearest two `ok` bursts; all were lamp-on.
+  - Attenuation A = −ln(level/864). 864 estimates the lamp-on clear reading (the BG-11 clear of
+    853.8 was taken lamp-off).
+  - Fit over the 11 points from 0.28 to 1.59: OD = 0.137 + 4.78 A, R² 0.979, residual SD 0.066.
+  - The residuals split by time of day. Morning draws (08:42–10:40, within 2 h of the lamp coming
+    on at 08:40) all sit above the fit; evening draws sit below. The sensor drifts about 10 counts
+    clearer overnight in the dark and hasn't recovered by morning.
+  - Three morning draws (08:42, 09:28, 09:52) fall inside the plan's 90 min lamp-on exclusion.
+- **12-06:** 00:15 and 09:28 both read 1.59. That isn't a plateau: 09:28 is a morning draw, and the
+  sensor showed growth through 12-05.
