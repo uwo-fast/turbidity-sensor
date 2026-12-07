@@ -191,3 +191,10 @@ From `summary.csv` and the raw logs, 11-30 22:16 to 12-03 23:46.
   (about 0.4 s/day), so the 5.5 s trigger is about 2.4 days out.
 - **12-06 10:46:** no link drop. That burst read `ok` (635.0, 149 rows). So far: drops on 12-03, 12-04
   and 12-05, none on 12-01, 12-02 or 12-06, while the 10:45:25 lease and update check run every day.
+- **Possible cause of the 10:46 drops: a stall in `rig.py`, not the Nano** (#88). `on_row` writes each
+  row and `fsync`s once a second inside the read loop. If an `fsync` blocks for more than 3 s, `tick`
+  reports "no rows for 3 s", and the reconnect resets the Nano.
+  - The daily 10:45:25 package refresh writes to the SD card about a minute before each drop.
+  - Unproven: the refresh logs look the same on drop and no-drop days.
+  - The fix is for after the run. Cam declined a `vmstat` capture during the run, so the Pi is left
+    alone.
