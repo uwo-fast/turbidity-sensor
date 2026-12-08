@@ -25,8 +25,8 @@ dependencies = [
 [[package]]
 name = "syringe-actuator"
 source = "https://github.com/uwo-fast/syringe-actuator"
-rev = "24871aa78642dbe002906b30e19d0d5b859a52c8"
-hash = "99e132e3c4d3fb87d469f2a89220460cc3d1b49f6c1d82c1505d052e0cd5d2d6"
+rev = "7e046ac354372103fd3064ef8e3a27527bdf2fe0"
+hash = "e8d63890f67a8b1f51dcc818c31ed4364cf0b209c909294344cfcda74eb2411e"
 
 [[package]]
 name = "threads-scad"
