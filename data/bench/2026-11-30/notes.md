@@ -219,3 +219,20 @@ DI dilution steps chosen to keep reads at about 0.2–0.27.
   - Three morning draws (08:42, 09:28, 09:52) fall inside the plan's 90 min lamp-on exclusion.
 - **12-06:** 00:15 and 09:28 both read 1.59. That isn't a plateau: 09:28 is a morning draw, and the
   sensor showed growth through 12-05.
+
+## Throttle raised to 0.6, 12-09
+
+- **Trigger reached around 12-07 17:00:** the turn passed 5.5 s (5.54 s in the 12-07 17:16 block). By
+  12-08 18:00 it was about 6 s. The late 12-08 bursts showed only 2–4 separate draws, some 12–13 s
+  apart. Every burst still read `ok`.
+- **`rig.toml` set to `throttle = 0.6`** on 12-08 18:04; the old file is kept as
+  `rig.toml.t050-backup`. The kick is unchanged at 1.0 for 1 s.
+- **Restarted by Cam at 09:58:30 on 12-09** (`start: throttle 0.6, period 900 s`), so 0.5 ran until
+  the 09:46 burst. Overnight 12-08 to 12-09 at 0.5: every burst `ok`, turns of 6.4–6.6 s.
+- **First burst at 0.6, 09:59:00–09:59:19:** `ok`, 555.3, 270 rows, turn 4.88 s. The previous burst
+  (09:46, at 0.5) read 557.5, so the change shows no step. Bursts now land at about :14, :29, :44
+  and :59.
+- **Culture before the change:** 624 at 12-06 00:30, 560 at 12-08 16:30, and 545–561 on the morning
+  of 12-09.
+- **10:46 link drop:** again at 12-08 10:47:03, after the burst had ended, so nothing was lost. That
+  makes 4 of 8 days.
