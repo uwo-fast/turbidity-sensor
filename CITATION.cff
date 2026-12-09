@@ -19,7 +19,7 @@ keywords:
 authors:
   - family-names: "Brooks"
     given-names: "Cameron K."
-version: "0.6.0"
+version: "0.7.0"
 # The concept DOI, which resolves to the newest archived release. Each release also gets its own
 # version DOI on Zenodo.
 doi: "10.5281/zenodo.24616962"
