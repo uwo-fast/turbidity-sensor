@@ -27,6 +27,10 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- The sampler case pins syringe-actuator v0.1.4, from v0.1.2. v0.1.4 computes its layout inside
+  `draw()`, so each call into `cad/main.scad` no longer re-runs it: the case's top level evaluates in
+  about 0.5 s instead of about 8, and open-source-bioreactor's `head.scad` in about 11 s instead of
+  49. The case is unchanged, with identical CSG and echo output.
 - The CMake build compiles the library, tools, examples and tests as strict C99 (`-std=c99`, no
   compiler extensions). It used the compiler's default standard. `docs/library.md` now calls the
   library C99, as CONTRIBUTING.md does (#82).
