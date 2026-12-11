@@ -76,6 +76,15 @@ Written to `data_dir`:
 `pick_samples.py` repeats the picking on any saved raw file without modifying it, so the limits can be changed and the
 whole run re-picked afterwards.
 
+Without the Pi, the actuator can run from its 12 V supply on a repeat-cycle timer, with the Nano logged on any computer
+(`just capture`). Nothing then marks the bursts. `pick_stream.py` finds each one in the signal, where the reading swings
+between culture and air, and picks it the same way, taking the channel and levels from `rig.toml`. A crank that does not
+turn makes no burst, so a stall shows as a missing burst rather than as `no_motion`:
+
+```sh
+python3 pick_stream.py capture.csv
+```
+
 | Verdict | Means |
 | --- | --- |
 | `ok` | The burst has at least `min_sample_rows` rows of culture. Use it |
