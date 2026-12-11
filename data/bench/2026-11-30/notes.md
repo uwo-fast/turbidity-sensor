@@ -299,3 +299,15 @@ Totals at 12-11 08:25: 955 `ok`, 2 `aborted`, 7 `thin`, 2 `no_sample`.
 - **Lamp schedule from 12-11:** the timer can't be set to a clock time (Cam). It runs 16 h on and 8 h off,
   counted from when the lamp is switched on, so from 08:46:25 on 12-11. That gives off at about 00:46
   and on at about 08:46. Switch times are taken from the `vcc_mv` steps, not from the timer.
+
+## Growth and the end of the run (12-11)
+
+- **Runtime:** 10 d 13 h at 11:20 on 12-11, counted from inoculation (11-30 22:07).
+- **Lamp-on daily medians:** 737.7 (12-03), 654.1 (12-05), 584.9 (12-07), 560.0 (12-08), 541.7 (12-09),
+  532.1 (12-10). The rise in A per day peaked at +0.073 on 12-05 and fell to +0.018 on 12-10.
+  Same window each morning (09:30–11:15): 554.3 (12-09), 540.3 (12-10), 538.7 (12-11). The sensor
+  shows the culture entering stationary phase. The 9 h dark of the outage may account for part of
+  the last slowdown.
+- **Decision (Cam, 12-11):** the analysis dataset is the snapshot at 22:15 on 12-11 (11.0 d). The rig
+  then keeps logging for 2–3 more days, to confirm the plateau against the Cary samples (less than
+  5 % day-to-day change over 2–3 days, as in the plan). It stops after that.
