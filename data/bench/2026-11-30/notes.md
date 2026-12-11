@@ -254,10 +254,32 @@ DI dilution steps chosen to keep reads at about 0.2–0.27.
 - **10:46 link drops:** also on 12-09 (10:46:32) and 12-10 (10:46:32), both after the burst had
   ended. That makes 6 of 10 days.
 
-## Failed bursts, night of 12-09 to 12-10 (not yet examined)
+## Failed bursts, night of 12-09 to 12-10: the culture reached the air band
 
 From 00:44 to 02:59 on 12-10, 9 bursts in a row failed: 7 `thin` (5–18 still rows) and 2 `no_sample`
-(02:44, 02:59). From 03:14 the bursts are `ok`. Cause not yet known.
+(02:44, 02:59). From 03:14 the bursts are `ok`.
+
+- **Not mechanical.** Every failed burst shows 5–10 draws and 360–455 rows of liquid in the beam,
+  228–343 of them still, as many as the `ok` bursts around them.
+- **Cause: the picker's air band.** The culture read about 520–531. The band was `air_reference` 466
+  ± `near_air` 60, so 406–526. With the lamp off from 00:40 (`vcc_mv` 4876 → 4712), the culture
+  dropped into the band and its still stretches were dropped as air. In daylight the lamp step of
+  about +10 kept it above 526.
+- **Re-pick test** (`pick_samples.py` on `raw-20261210.csv`, `air_reference` 420, `near_air` 40 or 50):
+  - all 96 bursts of 12-10 read `ok`;
+  - the night bursts read 520–525, with 222–335 rows.
+  - Near the band's edge the old band also biased `ok` bursts high, because it kept only the top
+    of each stretch. Old minus new, at most: +2.5 (12-05), +1.9 (12-07), +5.6 (12-10) and +4.4
+    (12-11); the median is 0.
+  - Air with the new band: 394–449, and 407–459 over the whole run.
+- **Live change, at Cam's call:** `rig.toml` set to `air_reference = 420.0` and `near_air = 50.0` (band
+  370–470); the old file is kept as `rig.toml.air466-backup`. Restarted by Cam at 11:09:27 on 12-11,
+  between bursts. The first burst, 11:09:57–11:10:16, read `ok`: 535.7, 192 rows, air 425.0.
+- **For the analysis:** re-pick the whole run with the 420/50 band. The raw data is complete. The
+  `summary.csv` levels before 11:09 on 12-11 used the 466/60 band.
+- **The ceiling ahead:** the culture's reading keeps falling as it grows. Near about 470 the head
+  can't separate culture from air, whatever the band. This is the plan's "OD about 2.4" floor.
+- **No 10:46 link drop on 12-11.**
 
 Totals at 12-11 08:25: 955 `ok`, 2 `aborted`, 7 `thin`, 2 `no_sample`.
 
