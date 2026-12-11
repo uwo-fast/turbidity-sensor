@@ -269,8 +269,9 @@ Totals at 12-11 08:25: 955 `ok`, 2 `aborted`, 7 `thin`, 2 `no_sample`.
   `rig.toml.t060-backup`. The kick is unchanged at 1.0 for 1 s.
 - **Restarted by Cam at 08:47:53.** The first burst at 0.7 ran 08:48:23–08:48:42: `ok`, 542.9, 208
   rows, with draws 4.2–4.5 s apart. Bursts now land at about :03, :18, :33 and :48.
-- **Lamp:** the power cut reset the timer, so the lamp didn't come on at 08:40. Cam switched it on
-  by hand at 08:46 (the `vcc_mv` step from 4714 to 4855 is in that minute). The rise from 531.3
+- **Lamp:** the power cut reset the timer, so the lamp didn't come on at 08:40. It came on at 08:46:25
+  by the `vcc_mv` step from 4712 to 4855; Cam's note was about 08:40, and Cam agrees with the logged
+  time. The rise from 531.3
   (08:40, lamp off) to 542.9 (08:48, lamp on) matches the usual lamp step of about 10 counts, so the
   change of throttle shows no step of its own.
 - **Night of 12-10 to 12-11:** the lamp was off through the outage. Its timer needs resetting to
