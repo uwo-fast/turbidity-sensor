@@ -296,5 +296,6 @@ Totals at 12-11 08:25: 955 `ok`, 2 `aborted`, 7 `thin`, 2 `no_sample`.
   time. The rise from 531.3
   (08:40, lamp off) to 542.9 (08:48, lamp on) matches the usual lamp step of about 10 counts, so the
   change of throttle shows no step of its own.
-- **Night of 12-10 to 12-11:** the lamp was off through the outage. Its timer needs resetting to
-  on 08:40, off 00:40.
+- **Lamp schedule from 12-11:** the timer can't be set to a clock time (Cam). It runs 16 h on and 8 h off,
+  counted from when the lamp is switched on, so from 08:46:25 on 12-11. That gives off at about 00:46
+  and on at about 08:46. Switch times are taken from the `vcc_mv` steps, not from the timer.
