@@ -236,3 +236,27 @@ DI dilution steps chosen to keep reads at about 0.2–0.27.
   of 12-09.
 - **10:46 link drop:** again at 12-08 10:47:03, after the burst had ended, so nothing was lost. That
   makes 4 of 8 days.
+
+## Power outage, 12-10 to 12-11
+
+- **Cut:** the last raw row is at 19:30:09 on 12-10, an idle row 50 s after the 19:29:19 burst (`ok`,
+  526.8, only 60 rows). Cam had a 2-minute warning. No clean shutdown, and no `stop` event.
+- **Back:** the Pi booted at 04:39:21 on 12-11. The service started on boot, with `throttle 0.6`.
+- **Missed:** no bursts from 19:44 to 04:25, about 37. The data on both sides is complete. Every row
+  of `raw-20261211.csv` has all 11 fields, so no line is torn.
+- **Stale clock:** the Pi has no battery-backed clock, so it booted with the time it held at the cut.
+  - The service's `start` event (00:27:26 UTC) and 17 idle rows (00:27:28–00:27:44 UTC,
+    `clock_synced = 0`) carry that stale time. Their real time is about 04:39–04:40 on 12-11, and
+    they sort before the rows from just before the cut. Drop them in the analysis.
+  - NTP corrected the clock before the first burst, so every summary row is correctly timed.
+- **First burst after the outage, 04:40:31:** 553.6, SD 41, against 526–531 on either side. The
+  line had sat still for 9 h. Exclude it. From 04:55:31 the readings are back to 530–531.
+- **10:46 link drops:** also on 12-09 (10:46:32) and 12-10 (10:46:32), both after the burst had
+  ended. That makes 6 of 10 days.
+
+## Failed bursts, night of 12-09 to 12-10 (not yet examined)
+
+From 00:44 to 02:59 on 12-10, 9 bursts in a row failed: 7 `thin` (5–18 still rows) and 2 `no_sample`
+(02:44, 02:59). From 03:14 the bursts are `ok`. Cause not yet known.
+
+Totals at 12-11 08:25: 955 `ok`, 2 `aborted`, 7 `thin`, 2 `no_sample`.
