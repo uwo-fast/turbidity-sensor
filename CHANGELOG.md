@@ -7,6 +7,14 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- `rig/pi/pick_stream.py` picks a stream with no burst marks, for an actuator on its own timer:
+  it finds each burst in the signal, then picks it as `rig.py` does. On run 1c, with its marks
+  ignored, it found all 804 bursts that moved and gave the same verdict on 803; the sample levels
+  differ by a median of 0.00 counts, at most 7.9. It also found 91 stretches in the 1 Hz rows
+  between bursts, all `no_sample`. A stall makes no burst, so it shows as a gap in the cadence (#91).
+
 ## [0.7.0] - 2026-12-08
 
 ### Added

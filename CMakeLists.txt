@@ -193,6 +193,10 @@ if(BUILD_TESTS)
             COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tests/test_rig.py
         )
         add_test(
+            NAME turbidity_pick_stream
+            COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tests/test_pick_stream.py
+        )
+        add_test(
             NAME turbidity_rig_view
             COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tests/test_rig_view.py
         )
