@@ -336,3 +336,7 @@ Totals at 12-11 08:25: 955 `ok`, 2 `aborted`, 7 `thin`, 2 `no_sample`.
   after the 166 MB copy on the Pi. The copy's disk I/O most likely stalled the logger (#88). It fell
   between bursts, so none was lost; the 23:10:15 burst read `ok` (510.6, 279 rows). The final pull
   should copy over the network straight from `~/rig-data/algae-run-2/` and take no copy on the Pi.
+- **Correction to the morning's "entering stationary phase":** the 12-11 lamp-on median (12:00–23:00) is
+  about 520, against 532.1 on 12-10: −12 a day, no slower than 12-10's −9.6. The small morning change
+  (−1.6) came after the 9 h outage dark, so it doesn't show a plateau. Growth has slowed since 12-05 but
+  hasn't stopped. At −10 to −12 a day the reading reaches the 470 air-band edge in about 3–4 days.
