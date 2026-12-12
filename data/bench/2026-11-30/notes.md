@@ -361,3 +361,5 @@ Totals at 12-11 08:25: 955 `ok`, 2 `aborted`, 7 `thin`, 2 `no_sample`.
   - The air was bubbling after the restart (Cam). The lamp stays off until Cam switches it on in the
     morning, and its 16 h on, 8 h off cycle counts from then. The switch time will come from the
     `vcc_mv` step.
+  - **Lamp on 12-12 at 08:53:40** (`vcc_mv` 4732 → 4855). The next off is about 00:53 on 12-13. Overnight
+    the reading held at 511–512 in the dark (to the 08:47 burst).
