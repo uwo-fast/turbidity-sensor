@@ -18,7 +18,6 @@ See README.md.
 import argparse
 import csv
 import datetime
-import fcntl
 import glob
 import os
 import pathlib
@@ -26,10 +25,15 @@ import select
 import signal
 import statistics
 import sys
-import termios
 import time
 import tomllib
-import tty
+
+try:
+    import fcntl
+    import termios
+    import tty
+except ImportError:  # Windows: picking works, the Nano link does not (pick_stream.py)
+    pass
 
 HEADER_PREFIX = "timestamp_ms,"
 FULL_ON = 0.0  # adafruit_motor: both PWMs full on, which brakes

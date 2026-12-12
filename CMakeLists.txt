@@ -179,9 +179,10 @@ if(BUILD_TESTS)
         COMMAND ${CMAKE_COMMAND} -P ${PROJECT_BINARY_DIR}/tests/package_smoke/run_package_smoke.cmake
     )
 
-    # The capture tool uses POSIX termios, so its tests cannot run on Windows.
+    # These tests drive pseudo-terminals, which Windows lacks. CI tests the Windows capture path
+    # through pyserial in its own job (windows-capture).
     if(WIN32)
-        message(STATUS "Skipping turbidity_tools tests: tools/capture_serial.py needs POSIX termios")
+        message(STATUS "Skipping the Python tests: they need POSIX pseudo-terminals")
     else()
         find_package(Python3 REQUIRED COMPONENTS Interpreter)
         add_test(

@@ -17,8 +17,14 @@ TOOLS = pathlib.Path(__file__).resolve().parents[1] / "tools"
 CAPTURE = TOOLS / "capture_serial.py"
 SUMMARIZE = TOOLS / "summarize_capture.py"
 HEADER = "timestamp_ms,sensor,adc_counts,raw_mv"
+POSIX = hasattr(os, "openpty")
+try:
+    import serial  # noqa: F401
+except ImportError:
+    serial = None
 
 
+@unittest.skipUnless(POSIX, "needs a pseudo-terminal")
 class CaptureSerialTest(unittest.TestCase):
     def setUp(self):
         self.master, slave = os.openpty()
@@ -142,6 +148,7 @@ class CalibrationCsvTest(unittest.TestCase):
         self.assertTrue(data.startswith(b"NTU,Voltage (High),Voltage (Low)\n"), data[:60])
 
 
+@unittest.skipUnless(POSIX, "needs a pseudo-terminal")
 class PortResetTest(unittest.TestCase):
     """open_port resets the board by pulsing DTR, so every capture starts from the header (#22)."""
 
@@ -182,6 +189,44 @@ class PortResetTest(unittest.TestCase):
             raise OSError(25, "Inappropriate ioctl for device")
 
         self.open_with(refuse)
+
+
+@unittest.skipUnless(serial, "needs pyserial")
+class SerialPortCaptureTest(unittest.TestCase):
+    """The pyserial path, used on Windows, through pyserial's loopback port."""
+
+    def setUp(self):
+        sys.path.insert(0, str(TOOLS))
+        import capture_serial
+
+        self.module = capture_serial
+        self.port = capture_serial.SerialPort("loop://", 115200)
+        self.workdir = tempfile.TemporaryDirectory()
+        self.output = pathlib.Path(self.workdir.name) / "capture.csv"
+        self.opened = 0
+
+    def tearDown(self):
+        sys.path.remove(str(TOOLS))
+        self.port.close()
+        self.workdir.cleanup()
+
+    def open_output(self):
+        self.opened += 1
+        return open(self.output, "w", encoding="ascii", newline="")
+
+    def test_discards_preamble_and_truncated_last_line(self):
+        self.port.serial.write(b"0,tsw10,5\r\n" + HEADER.encode() + b"\r\n100,tsw10,850.25,4155.518\r\n"
+                               b"200,tsw10,849.75,4153.076\r\n300,tsw10,8")
+        rows = self.module.capture(self.port, self.open_output, 0.5, 5.0)
+        self.assertEqual(rows, 2)
+        self.assertEqual(self.output.read_text().splitlines(),
+                         [HEADER, "100,tsw10,850.25,4155.518", "200,tsw10,849.75,4153.076"])
+
+    def test_no_header_never_opens_the_output(self):
+        self.port.serial.write(b"garbage\r\n")
+        with self.assertRaises(RuntimeError):
+            self.module.capture(self.port, self.open_output, 2.0, 0.5)
+        self.assertEqual(self.opened, 0)
 
 
 class SummarizeCaptureTest(unittest.TestCase):
