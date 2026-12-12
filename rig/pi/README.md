@@ -85,6 +85,14 @@ turn makes no burst, so a stall shows as a missing burst rather than as `no_moti
 python3 pick_stream.py capture.csv
 ```
 
+On Windows, `capture_serial.py` needs pyserial, and the port is a name such as `COM3`:
+
+```sh
+python -m pip install pyserial
+python tools/capture_serial.py --port COM3 --output capture.csv
+python rig/pi/pick_stream.py capture.csv
+```
+
 | Verdict | Means |
 | --- | --- |
 | `ok` | The burst has at least `min_sample_rows` rows of culture. Use it |

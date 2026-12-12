@@ -9,6 +9,10 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- `tools/capture_serial.py` runs on Windows, through pyserial, with a port such as `COM3`; Linux and
+  macOS still use the standard library only. The output file now opens when the header arrives, in
+  place of a `.partial` file renamed onto it, since Windows cannot rename an open file.
+  `rig/pi/pick_stream.py` runs on Windows too. CI tests both there (#93).
 - `rig/pi/pick_stream.py` picks a stream with no burst marks, for an actuator on its own timer:
   it finds each burst in the signal, then picks it as `rig.py` does. On run 1c, with its marks
   ignored, it found all 804 bursts that moved and gave the same verdict on 803; the sample levels
