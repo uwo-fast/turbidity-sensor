@@ -311,3 +311,24 @@ Totals at 12-11 08:25: 955 `ok`, 2 `aborted`, 7 `thin`, 2 `no_sample`.
 - **Decision (Cam, 12-11):** the analysis dataset is the snapshot at 22:15 on 12-11 (11.0 d). The rig
   then keeps logging for 2–3 more days, to confirm the plateau against the Cary samples (less than
   5 % day-to-day change over 2–3 days, as in the plan). It stops after that.
+
+## Snapshot for the analysis, 12-11 23:04
+
+- **Taken** at 23:04:38 on 12-11 (11.04 d from inoculation), copied on the Pi to
+  `~/rig-data/algae-run-2-snapshot-20261211/` while the rig kept logging. Cam asked at 22:15; the
+  copy ran at 23:04.
+- **Stored** in `rig-data/algae-run-2/`: `summary.csv`, `events.csv`, the `rig.toml` in use
+  (throttle 0.7, air band 420 ± 50) and `raw-YYYYMMDD.csv.gz` (gzip -n -9). `SHA256SUMS` lists the
+  uncompressed originals. Every file was checked against it after the copy and again after
+  decompressing. Every file ends in a complete line.
+- **Contents:** 1025 bursts, 11-30 22:16:41 to 12-11 22:55:15: 1014 `ok`, 2 `aborted`, 7 `thin`,
+  2 `no_sample`. 6 `link_lost` events.
+- **To exclude or correct in the analysis:**
+  - drop the 17 rows with `clock_synced = 0` (12-11, real time about 04:39);
+  - drop the burst at 12-11 04:40:31, the first after the outage;
+  - re-pick the whole run with the 420 ± 50 air band (`pick_samples.py`). The `summary.csv` levels
+    before 12-11 11:09 used 466 ± 60;
+  - correct the lamp steps from `vcc_mv`;
+  - note the throttle changes (0.5 → 0.6 at 12-09 09:58:30, → 0.7 at 12-11 08:47:53) and the outage
+    (12-10 19:30:09 to 12-11 04:39).
+- **Cary samples:** `cary-od750.csv`, up to 12-06; later ones still to be added.
