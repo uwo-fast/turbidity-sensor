@@ -332,3 +332,7 @@ Totals at 12-11 08:25: 955 `ok`, 2 `aborted`, 7 `thin`, 2 `no_sample`.
   - note the throttle changes (0.5 → 0.6 at 12-09 09:58:30, → 0.7 at 12-11 08:47:53) and the outage
     (12-10 19:30:09 to 12-11 04:39).
 - **Cary samples:** `cary-od750.csv`, up to 12-06; later ones still to be added.
+- **Link drop from the snapshot copy:** `link_lost` at 23:05:27 on 12-11, relinked 23:05:32, about 50 s
+  after the 166 MB copy on the Pi. The copy's disk I/O most likely stalled the logger (#88). It fell
+  between bursts, so none was lost; the 23:10:15 burst read `ok` (510.6, 279 rows). The final pull
+  should copy over the network straight from `~/rig-data/algae-run-2/` and take no copy on the Pi.
