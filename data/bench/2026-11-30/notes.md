@@ -340,3 +340,12 @@ Totals at 12-11 08:25: 955 `ok`, 2 `aborted`, 7 `thin`, 2 `no_sample`.
   about 520, against 532.1 on 12-10: −12 a day, no slower than 12-10's −9.6. The small morning change
   (−1.6) came after the 9 h outage dark, so it doesn't show a plateau. Growth has slowed since 12-05 but
   hasn't stopped. At −10 to −12 a day the reading reaches the 470 air-band edge in about 3–4 days.
+
+## Planned power outage, night of 12-11 to 12-12
+
+- **Lab power was due off at about 00:00 on 12-12, for about an hour.** Last burst before it: 23:40:15 (`ok`, 510.8, 371 rows).
+  The data since the snapshot (`raw-20261212.csv`, `summary.csv`, `events.csv`) was copied off the
+  Pi over the network at 23:44.
+- **Clean shutdown:** Cam stopped `turbidity-rig` and powered the Pi off at about 23:45. The Pi no
+  longer answered ssh at 23:47. The 23:55 burst was skipped on purpose.
+- **The air pump and lamp are off for the outage.** The lamp timer restarts its 16 h when power returns.
