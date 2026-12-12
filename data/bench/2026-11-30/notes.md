@@ -358,3 +358,6 @@ Totals at 12-11 08:25: 955 `ok`, 2 `aborted`, 7 `thin`, 2 `no_sample`.
   - First burst after boot: 03:02:04 (`ok`, 511.0, 317 rows, air 411.5), level with the 510.8 before.
     The bursts from 23:55 to 02:47 were missed, about 12.
   - `vcc_mv` is 4712 at 03:07, so the lamp is off.
+  - The air was bubbling after the restart (Cam). The lamp stays off until Cam switches it on in the
+    morning, and its 16 h on, 8 h off cycle counts from then. The switch time will come from the
+    `vcc_mv` step.
