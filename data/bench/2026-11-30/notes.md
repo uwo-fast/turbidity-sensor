@@ -349,3 +349,12 @@ Totals at 12-11 08:25: 955 `ok`, 2 `aborted`, 7 `thin`, 2 `no_sample`.
 - **Clean shutdown:** Cam stopped `turbidity-rig` and powered the Pi off at about 23:45. The Pi no
   longer answered ssh at 23:47. The 23:55 burst was skipped on purpose.
 - **The air pump and lamp are off for the outage.** The lamp timer restarts its 16 h when power returns.
+- **Recovery (12-12):** the outage ran about 3 h, not 1. The Pi booted at 03:00:55, the service started
+  by itself, and NTP synced.
+  - 17 idle rows have `clock_synced = 0`. They're stamped with the stale clock, 12-12 04:47:27–04:47:43
+    UTC, but are really from about 03:01 EST; drop them. The `start` and `linked` events at
+    04:47:25–27 UTC have the same stale stamps.
+  - No raw row is torn.
+  - First burst after boot: 03:02:04 (`ok`, 511.0, 317 rows, air 411.5), level with the 510.8 before.
+    The bursts from 23:55 to 02:47 were missed, about 12.
+  - `vcc_mv` is 4712 at 03:07, so the lamp is off.
