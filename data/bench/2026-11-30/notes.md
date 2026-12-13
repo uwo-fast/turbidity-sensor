@@ -367,3 +367,16 @@ Totals at 12-11 08:25: 955 `ok`, 2 `aborted`, 7 `thin`, 2 `no_sample`.
   (`serial port closed`, no `/dev/ttyUSB*`) and relinked at 00:03:16. It fell between bursts: the
   00:02:04 burst was complete, and none was lost. Idle `a2` (air in the tube) was 417.0 before and 418.6
   after; `vcc_mv` 4871 → 4855. No shift in the head.
+
+## Day 12.5 review (12-13 11:13)
+
+- **Bursts since 12-12 00:00:** 129, all `ok`.
+- **Growth is slowing but hasn't stopped.**
+  - Median reading 09:30–11:15 each morning: 540.3 (12-10), 538.7 (12-11, after the outage), 522.8
+    (12-12), 515.4 (12-13). The last day is −7.4, an A change of +0.014 a day, against +0.073 at the
+    peak on 12-05.
+  - Lamp-on median 12:00–23:00: 532.1 (12-10), 517.9 (12-11), 511.4 (12-12).
+- **Headroom:** in the dark the reading sits lowest, about 494 (12-13 03:02). The air band ends at
+  470, about 3 days away at the current rate.
+- **Link:** `link_lost` (no rows for 3 s) at 03:02:28 on 12-13, relinked 03:02:29, just after the
+  03:02:04 burst closed (`ok`). None at 10:46 on 12-12 or 12-13.
