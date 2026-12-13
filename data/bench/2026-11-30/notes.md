@@ -363,3 +363,7 @@ Totals at 12-11 08:25: 955 `ok`, 2 `aborted`, 7 `thin`, 2 `no_sample`.
     `vcc_mv` step.
   - **Lamp on 12-12 at 08:53:40** (`vcc_mv` 4732 → 4855). The next off is about 00:53 on 12-13. Overnight
     the reading held at 511–512 in the dark (to the 08:47 burst).
+- **USB blip, 12-13 00:03:10:** I was adjusting the experiments next to the rig. The Nano's USB dropped
+  (`serial port closed`, no `/dev/ttyUSB*`) and relinked at 00:03:16. It fell between bursts: the
+  00:02:04 burst was complete, and none was lost. Idle `a2` (air in the tube) was 417.0 before and 418.6
+  after; `vcc_mv` 4871 → 4855. No shift in the head.
