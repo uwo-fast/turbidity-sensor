@@ -19,7 +19,7 @@ head -> SEN0189 adapter -> Nano analog input -> USB -> Pi 4B -> Adafruit 2348 HA
 - **Nano firmware:** the multichannel logger at 50 Hz:
 
   ```sh
-  PLATFORMIO_BUILD_FLAGS=-DTURBIDITY_SAMPLE_PERIOD_MS=20 just upload nano arduino-multichannel
+  just upload nano_sampler arduino-multichannel   # nano_sampler_oldbootloader if uploads time out
   ```
 
 - **Motor:** on the HAT terminal set by `motor.number` in `rig.toml` (M4 here), with 12 V on the HAT power
