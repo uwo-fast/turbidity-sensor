@@ -496,3 +496,5 @@ Run 1 had DI top-ups and lost air on 11-09.
 - panel b, Cary OD over time for both runs, on a log scale.
 
 
+- **End-of-run procedure (12-14):** the DI clear through the same line, with the 3 × 30 min lamp on/off test in DI,
+  before the sampler comes off or the tube is wiped.
