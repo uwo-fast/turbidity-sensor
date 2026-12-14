@@ -388,3 +388,22 @@ Totals at 12-11 08:25: 955 `ok`, 2 `aborted`, 7 `thin`, 2 `no_sample`.
   restarted at 00:45:49 on 12-14.
 - **First burst** at 0.8, 00:46:19–00:46:38: `ok`, 491.6, 281 rows, period 4.44 s. The level is unchanged
   (491.9 before).
+
+## Cary samples, 12-06 to 12-13 (entered 12-14)
+
+- **14 rows added** to `cary-od750.csv`. Each is diluted to read 0.21–0.25. The undiluted OD is the mean × (N + 1)
+  for 1:N. The replicate CV is 0.05–0.31 %.
+- **OD750:** 1.65 (12-06 23:36), 1.92 (12-07), 2.16 (12-08), 2.40–2.50 (12-08/09), 2.57–2.71 (12-09/11),
+  2.77 (12-11 23:59), 2.75 and 2.72 (12-12 15:50, 1:11 and 1:12, agreeing within 1 %), 2.92
+  (12-13 00:02).
+- **Fit against the sensor** (A from the nearest `ok` burst, 12-04 to 12-13, 17 draws): OD = −0.15 + 5.64 A,
+  residual SD 0.095. Without the two below: OD = −0.10 + 5.58 A, residual SD 0.065. Morning draws sit
+  above the fit (+0.11 to +0.16), as before.
+- **Flagged for redo:**
+  - 12-06 23:36 (1:7, 1.654): −0.28 from the fit, about 4 times the SD. Cary rose +3.9 % over 12-06
+    while the sensor's A rose 0.066.
+  - 12-10 09:18 (1:10, 2.346): −8.8 % from the previous evening, the only overnight fall, and a
+    morning draw below the fit, where mornings otherwise sit above it.
+  - Their tight replicates point at the draw or the dilution, not the Cary read.
+- **Growth by Cary:** +2.4 % from 12-11 11:16 to 12-11 23:59, −1 % to 12-12 15:50, then +7 % to 12-13
+  00:02. It's slowing, but there are no 2–3 days under 5 % yet.
