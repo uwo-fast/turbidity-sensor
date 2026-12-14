@@ -9,6 +9,9 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- `nano_sampler` and `nano_sampler_oldbootloader`, PlatformIO environments for the multichannel
+  logger at 20 ms (50 Hz), the sampler's rate: `just upload nano_sampler arduino-multichannel`, or
+  one click in PlatformIO, with no build flag to set.
 - `tools/capture_serial.py` runs on Windows, through pyserial, with a port such as `COM3`; Linux and
   macOS still use the standard library only. The output file now opens when the header arrives, in
   place of a `.partial` file renamed onto it, since Windows cannot rename an open file.
