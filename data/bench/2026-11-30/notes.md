@@ -498,3 +498,29 @@ Run 1 had DI top-ups and lost air on 11-09.
 
 - **End-of-run procedure (12-14):** the DI clear through the same line, with the 3 × 30 min lamp on/off test in DI,
   before the sampler comes off or the tube is wiped.
+
+## Air band narrowed to 420 ± 40 (12-14)
+
+- **Why:** the culture's dark low was 479.8 (12-14 01:16), falling about 8 a day, so tonight's lamp-off bursts would read
+  about 472, just above the 470 band edge. That is the margin where the 12-10 night bursts failed. Air over 12-13 to 12-14
+  was 400.6–420.8.
+- **Check first:** I re-picked all 92 bursts of 12-14 to 17:46 offline with `near_air` 40. All were `ok` under both bands,
+  and the levels changed by at most 0.04.
+- **Change:** `near_air` 50 → 40, so the band is 380–460. The old file is kept as `rig.toml.near50-backup`.
+  I restarted at 17:50:41 on 12-14.
+- **First burst:** 17:51:11–17:51:30, `ok`: 489.4, 268 rows, air 412.8.
+- **Crank at 0.8:** about 3.5–4.5 s per turn through 12-14, holding.
+- **Link:** dropped again at 03:02, the second night running. No burst lost.
+
+## Settings log, run 2
+
+| When (EST) | Change | Backup on the Pi | Why |
+| --- | --- | --- | --- |
+| 11-30 22:15 | start: throttle 0.5, air 466 ± 60, period 900 s | `rig.toml.setup-backup` | setup |
+| 12-09 09:58:30 | throttle 0.5 → 0.6 | `rig.toml.t050-backup` | crank slowed to about 6 s per turn |
+| 12-11 08:47:53 | throttle 0.6 → 0.7 | `rig.toml.t060-backup` | crank at 5.5 s per turn |
+| 12-11 11:09:27 | air 466 ± 60 → 420 ± 50 | `rig.toml.air466-backup` | 12-10 night bursts failed in the air band |
+| 12-14 00:45:49 | throttle 0.7 → 0.8 | `rig.toml.t070-backup` | crank at 5.3 s per turn |
+| 12-14 17:50:41 | air 420 ± 50 → 420 ± 40 | `rig.toml.near50-backup` | dark level nearing 470 |
+
+The times are restarts, taken from `events.csv`.
