@@ -422,3 +422,59 @@ Totals at 12-11 08:25: 955 `ok`, 2 `aborted`, 7 `thin`, 2 `no_sample`.
 - **The 12-11 snapshot** stays at commit d4f989e.
 - **Link:** `link_lost` at 03:02:07 on 12-14, as at 03:02:28 on 12-13. Both come just after the 03:02 burst
   and recover within 2 s, with no burst lost. It's a new daily time, so watch it (#88).
+
+## First analysis: sensor against Cary, and run 1 against run 2 (12-14)
+
+Data: the export to 12-14 11:02. Every raw log was re-picked with the live `rig.toml` (air 420 ± 50); the result is
+`rig-data/picked-algae-run-2.csv`.
+- **Re-pick:** 1252 `ok` and 1 `no_motion` (12-05 10:46). Left out: the 12-03 10:46 burst (aborted live) and
+  12-11 04:40 (the first after the outage), leaving 1250 bursts.
+- **Lamp state** per burst comes from its mean `vcc_mv`: on above 4750 (two clusters, about 4700 and 4860).
+- **The sensor's value for each draw** is the mean of `ok` bursts within 16 min, as in run 1.
+- **A** = −ln(level / clear), with clear 864 for a lamp-on burst and 853.8 for lamp-off.
+
+Cary draws used: 21 solid ones.
+- **Left out:** the two flagged draws, the undiluted 12-01 22:46 read (its 1:1 is used) and the excluded 0.0339 row.
+- **No burst within 16 min:** 12-10 19:48 (outage) and 12-11 23:59 (shutdown). They count for growth only.
+- **The two 12-12 15:50 dilutions** are averaged.
+
+**Sensor against Cary, run 2:**
+
+| Fit | R² | RMS error |
+| --- | ---: | ---: |
+| Linear, lamp-corrected: OD = 0.087 + 5.157 A | 0.993 | 6.5 % (0.072 OD) |
+| Linear, single clear 853.8 | 0.993 | 7.4 % |
+| Power law, lamp-corrected: OD = 4.71 A^0.87 | 0.988 | 7.2 % |
+
+- **Linear fits best**, and correcting for the lamp helps a little.
+- **Draws at OD ≥ 0.9:** RMS 5.2 %.
+- **Morning draws (08:00–12:00):** 10 of them sit on average 3.3 % above the fit's prediction; the rest sit 2.4 %
+  below. Fitted without the mornings: OD = 0.051 + 5.161 A, RMS 3.5 % on the 8 draws at OD ≥ 0.9.
+- **Split test:** a linear fit on the 13 draws to 12-07 predicts the 8 later ones (OD 2.15–2.92) within −10.1 to −1.0 %,
+  RMS 6.0 %. A power-law fit on the same draws fails (−70 %), because the early draws span only a small A range.
+
+**Run 1's calibration applied to run 2** (OD = 3.99 A^0.63, clear 854.1, no refit):
+- above OD 1.9 it's within −8.8 to +8.7 %;
+- at OD 0.3–1.6 it reads +14 to +73 % high;
+- RMS 28.6 %.
+
+At the same reading, run 2's culture had a lower OD at low density. The calibration doesn't carry over between batches at
+low OD, so each run needs its own Cary anchors.
+
+**Growth (Cary)** — run 1's growth test runs from 11-08 10:20, three days after its inoculation and after a 1 L BG-11
+top-up; run 2 runs from inoculation:
+
+| | Run 1 growth test | Run 2 |
+| --- | --- | --- |
+| Start OD | 0.436 | 0.31 |
+| Fastest 24 h | 0.35 /day (doubling about 48 h), 11-09/10 | 0.52 /day (doubling about 32 h), 12-02/03 |
+| 90 % of max reached | day 6.5 | day 9.9 |
+| Max so far | 2.35 (day 7.4); levelled at 2.2–2.35 | 2.92 (day 12.1); still rising, at 0.01–0.05 /day over 12-10 to 12-12 |
+
+Run 1 had DI top-ups and lost air on 11-09.
+
+**Figure:** `figures/run2-vs-cary.png` (and `.svg`):
+- panel a, Cary OD against A with both runs' fits;
+- panel b, Cary OD over time for both runs, on a log scale.
+
+
