@@ -407,3 +407,18 @@ Totals at 12-11 08:25: 955 `ok`, 2 `aborted`, 7 `thin`, 2 `no_sample`.
   - Their tight replicates point at the draw or the dilution, not the Cary read.
 - **Growth by Cary:** +2.4 % from 12-11 11:16 to 12-11 23:59, −1 % to 12-12 15:50, then +7 % to 12-13
   00:02. It's slowing, but there are no 2–3 days under 5 % yet.
+
+## Export update, 12-14 11:02
+
+- **Copied straight off the Pi over the network** at 11:01:59, after the 11:01 burst, with no copy made on the Pi (the
+  12-11 copy on the Pi made the link drop). No `link_lost` during the copy.
+- **Checks:**
+  - `raw-20261201`–`20261211` still match the 12-11 checksums on the Pi, so they aren't re-sent.
+  - The 12-11 snapshot's `raw-20261212.csv` and `summary.csv` are exact prefixes of the new ones.
+  - Every file ends in a complete line, and every raw row has 11 fields.
+- **Updated:** `raw-20261212.csv.gz` (now the full day), plus `raw-20261213.csv.gz`, `raw-20261214.csv.gz` (to
+  16:01:38 UTC), `summary.csv` (1253 bursts, last 12-14 11:01:38), `events.csv`, `rig.toml` (throttle
+  0.8), and `SHA256SUMS` regenerated from the uncompressed files.
+- **The 12-11 snapshot** stays at commit d4f989e.
+- **Link:** `link_lost` at 03:02:07 on 12-14, as at 03:02:28 on 12-13. Both come just after the 03:02 burst
+  and recover within 2 s, with no burst lost. It's a new daily time, so watch it (#88).
