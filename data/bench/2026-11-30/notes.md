@@ -458,8 +458,26 @@ Cary draws used: 21 solid ones.
 - at OD 0.3–1.6 it reads +14 to +73 % high;
 - RMS 28.6 %.
 
-At the same reading, run 2's culture had a lower OD at low density. The calibration doesn't carry over between batches at
-low OD, so each run needs its own Cary anchors.
+At the same reading, run 2's culture had a lower OD at low density. *Corrected 12-14, see below:* this doesn't show that
+the calibration differs by batch.
+
+### Clear reference: open question (12-14)
+
+- **The 864 lamp-on clear is weak.** It is one BG-11 burst (853.8, SD 6.7) plus an assumed +10 lamp step. Run 2's DI
+  clear through the line is 843.4 (41 bursts). At OD 0.3 a 20-count clear error is about the whole signal.
+- **The bench calibration of head A2 (10-29)** is OD = 5.05 A^0.71, against the 850.0 supernatant clear. Solving for the clear that puts each run 2 draw on that curve. The early draws, OD 0.28–0.45,
+  need 836–846, near the DI clear. From day 2 the clear needed falls: 815 at OD 0.60, 803 at 0.95, and 784–812 at OD
+  2.57–2.92. That fits a baseline drifting down 30–60 counts (a film, temperature or the supply) as well as a batch
+  difference.
+- **The deciding test is an end-of-run DI clear through the same line,** before the sampler comes off or the tube is
+  wiped, with the lamp state logged:
+  1. drain the line;
+  2. rinse the riser and tube with DI;
+  3. run DI bursts for 30 min or more;
+  4. if possible, add 3 × 30 min of lamp on/off in DI.
+
+  Near 800 means the baseline drifted; near 843 means the drift is in the culture.
+- **Until then,** the fits above that use 864 and 853.8 are provisional.
 
 **Growth (Cary)** — run 1's growth test runs from 11-08 10:20, three days after its inoculation and after a 1 L BG-11
 top-up; run 2 runs from inoculation:
