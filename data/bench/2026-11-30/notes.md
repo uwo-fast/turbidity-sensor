@@ -516,11 +516,14 @@ Run 1 had DI top-ups and lost air on 11-09.
 
 | When (EST) | Change | Backup on the Pi | Why |
 | --- | --- | --- | --- |
-| 11-30 22:15 | start: throttle 0.5, air 466 ± 60, period 900 s | `rig.toml.setup-backup` | setup |
+| 11-30 22:15:52 | start: throttle 0.5, air 466 ± 60, period 900 s | – (this file is `rig.toml.t050-backup`) | run start |
 | 12-09 09:58:30 | throttle 0.5 → 0.6 | `rig.toml.t050-backup` | crank slowed to about 6 s per turn |
 | 12-11 08:47:53 | throttle 0.6 → 0.7 | `rig.toml.t060-backup` | crank at 5.5 s per turn |
 | 12-11 11:09:27 | air 466 ± 60 → 420 ± 50 | `rig.toml.air466-backup` | 12-10 night bursts failed in the air band |
 | 12-14 00:45:49 | throttle 0.7 → 0.8 | `rig.toml.t070-backup` | crank at 5.3 s per turn |
 | 12-14 17:50:41 | air 420 ± 50 → 420 ± 40 | `rig.toml.near50-backup` | dark level nearing 470 |
 
-The times are restarts, taken from `events.csv`.
+The times are restarts, taken from `events.csv`. `cp -p` keeps each backup's time stamp, so a backup's mtime is the time of the
+edit before it: the 0.6 edit was made at 12-08 18:04 and applied at the 12-09 09:58 restart. `rig.toml.setup-backup`
+(11-29) and `rig.toml.run1c-backup` (11-07) are older, from before run 2. Restarts at boot after the outages (12-11
+00:27 and 12-12 04:47 UTC, both stale stamps) changed nothing.
