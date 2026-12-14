@@ -380,3 +380,11 @@ Totals at 12-11 08:25: 955 `ok`, 2 `aborted`, 7 `thin`, 2 `no_sample`.
   470, about 3 days away at the current rate.
 - **Link:** `link_lost` (no rows for 3 s) at 03:02:28 on 12-13, relinked 03:02:29, just after the
   03:02:04 burst closed (`ok`). None at 10:46 on 12-12 or 12-13.
+
+## Throttle 0.8 (12-14)
+
+- **Why:** the crank slowed again at 0.7. Debounced draw-to-draw period (median per burst, from the air-to-liquid crossings in the raw rows): 4.30 s on 12-11 after the change, 5.28 s over 12-14 00:00–00:32.
+- **Change:** `rig.toml` throttle 0.7 → 0.8, with the old file kept as `rig.toml.t070-backup`. I
+  restarted at 00:45:49 on 12-14.
+- **First burst** at 0.8, 00:46:19–00:46:38: `ok`, 491.6, 281 rows, period 4.44 s. The level is unchanged
+  (491.9 before).
