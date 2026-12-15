@@ -551,3 +551,13 @@ edit before it: the 0.6 edit was made at 12-08 18:04 and applied at the 12-09 09
   01:36 on 12-16. Dark from 00:51:46 to 09:36:16, 8 h 44 min.
 - **Night of 12-14 to 12-15:** 35 bursts from 00:51 to 09:30, all `ok`. The level was 473.4–482.5, rising slowly in the
   dark as on earlier nights; the 460 band edge held. Air was 399.9–415.1. No `link_lost`, including at 03:02.
+- **Syringe barrel check, added to the end-of-run steps (12-15):**
+  - Reactor-run-1 found algal build-up on its syringe barrel ("a ring or two"). Rinsing the barrel restored both the motion
+    and the optical scale.
+  - Column-run-2's slowing crank needed throttle 0.5 → 0.8 with nothing loose, which fits the same fouling.
+  - The check: photograph the barrel in place before draining, then remove the syringe after the DI test and record
+    what is on the barrel.
+  - The DI clear runs through the same syringe, so a barrel cleaned by the rinse could change it. Note this alongside the
+    result.
+- **Stall detection:** `rig.py` gives `no_motion` when a burst swings less than `min_swing`. Column-run-1's 11-15 stall
+  gave 135 `no_motion` bursts. Column-run-2 has had none from a stall.
