@@ -547,3 +547,7 @@ edit before it: the 0.6 edit was made at 12-08 18:04 and applied at the 12-09 09
 - **Lamp on, 12-14 20:05:06** (`vcc_mv` 4732 → 4855). The supply switched several times until 20:05:43, dipping to
   4635–4712, and has held at about 4855 since. Lamp off from about 18:00 to 20:05, about 2 h.
 - **Lamp off by hand, 12-15 00:51:46** (`vcc_mv` 4855 → 4752). Last lamp-on burst: 00:45, 483.6.
+- **Lamp on, 12-15 09:36:16** (`vcc_mv` 4712 → 4834), 43 min later than planned. The timer's 16 h then ends at about
+  01:36 on 12-16. Dark from 00:51:46 to 09:36:16, 8 h 44 min.
+- **Night of 12-14 to 12-15:** 35 bursts from 00:51 to 09:30, all `ok`. The level was 473.4–482.5, rising slowly in the
+  dark as on earlier nights; the 460 band edge held. Air was 399.9–415.1. No `link_lost`, including at 03:02.
