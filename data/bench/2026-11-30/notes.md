@@ -544,3 +544,5 @@ edit before it: the 0.6 edit was made at 12-08 18:04 and applied at the 12-09 09
 - **Lamp plan (12-14 20:00):** switch on now, off by hand at about 00:53, then on at about 08:53 on 12-15, which
   restarts the timer's 16 h on the usual schedule. That costs about 2 h of light (18:00 to about 20:00). Switch times
   will come from the `vcc_mv` steps.
+- **Lamp on, 12-14 20:05:06** (`vcc_mv` 4732 → 4855). The supply switched several times until 20:05:43, dipping to
+  4635–4712, and has held at about 4855 since. Lamp off from about 18:00 to 20:05, about 2 h.
