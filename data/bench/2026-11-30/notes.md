@@ -563,3 +563,21 @@ edit before it: the 0.6 edit was made at 12-08 18:04 and applied at the 12-09 09
   gave 135 `no_motion` bursts. Column-run-2 has had none from a stall.
 - **Motor:** column-run-2's N20 was new for this run, not the one column-run-1 used (12-15). It has done 1352 bursts
   to 12-15 12:00 with no stall.
+
+## End of run plan (12-15, agreed)
+
+- **End:** 22:15 on 12-15, 15.0 days after the logger start (11-30 22:15:52).
+- **Before 22:15, riser still in the culture:**
+  - photograph the syringe barrel in place;
+  - final Cary draw;
+  - dry weight from the final culture, neat, 1:1 and 1:3 in medium, each filtered in triplicate with a Cary read of
+    the same dilution (issue #30).
+- **22:16, after the 22:15:37 burst:**
+  1. Final pull over the network.
+  2. Stop the service.
+  3. Riser into a beaker of DI.
+  4. Swap in `~/rig/end-clear.toml` (prepared 12-15): the same as `rig.toml` (throttle 0.8, air 420 ± 40) except
+     `data_dir` `~/rig-data/algae-run-2-end`, `period_s` 60 and `start_delay_s` 5.
+- **DI test:** 30 min or more of DI bursts with the lamp as it is (on), then 3 × 30 min of lamp off, on, off. The lamp
+  state comes from `vcc_mv`.
+- **After:** stop, remove the syringe, record the barrel, final pull of the end data.
