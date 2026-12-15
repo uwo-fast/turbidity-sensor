@@ -540,3 +540,7 @@ edit before it: the 0.6 edit was made at 12-08 18:04 and applied at the 12-09 09
   one, but flag it.
 - **Lamp:** off since the outage. `vcc_mv` is 4712 from boot, against about 4860 lamp-on, and the level dropped
   about 11, to 478.7, the usual lamp-off step. It was due on until about 00:53. Readings 478.7–483.1 to 19:45.
+- **Air:** bubbling after the outage.
+- **Lamp plan (12-14 20:00):** switch on now, off by hand at about 00:53, then on at about 08:53 on 12-15, which
+  restarts the timer's 16 h on the usual schedule. That costs about 2 h of light (18:00 to about 20:00). Switch times
+  will come from the `vcc_mv` steps.
