@@ -561,3 +561,5 @@ edit before it: the 0.6 edit was made at 12-08 18:04 and applied at the 12-09 09
     result.
 - **Stall detection:** `rig.py` gives `no_motion` when a burst swings less than `min_swing`. Column-run-1's 11-15 stall
   gave 135 `no_motion` bursts. Column-run-2 has had none from a stall.
+- **Motor:** column-run-2's N20 was new for this run, not the one column-run-1 used (12-15). It has done 1352 bursts
+  to 12-15 12:00 with no stall.
