@@ -527,3 +527,16 @@ The times are restarts, taken from `events.csv`. `cp -p` keeps each backup's tim
 edit before it: the 0.6 edit was made at 12-08 18:04 and applied at the 12-09 09:58 restart. `rig.toml.setup-backup`
 (11-29) and `rig.toml.run1c-backup` (11-07) are older, from before run 2. Restarts at boot after the outages (12-11
 00:27 and 12-12 04:47 UTC, both stale stamps) changed nothing.
+
+## Power outage, 12-14 18:00–18:30
+
+- **Reported :** power out about 18:00–18:30 on 12-14. Unplanned; the Pi was not shut down cleanly.
+- **Last burst before:** 17:51:30, `ok`, 489.4. Missed: the 18:06 and 18:21 bursts.
+- **Boot:** the Pi booted at 18:29:27, NTP synced and the service started by itself.
+  - The `start` and `linked` events carry stale stamps, 22:56:58–22:57:00 UTC (really about 18:29 EST).
+  - 17 idle rows in `raw-20261214.csv` have `clock_synced = 0`, 22:57:00–22:57:16 UTC; drop them.
+  - No raw row is torn.
+- **First burst after boot:** 18:30:37, `ok`, 478.7, 230 rows, air 403.8. It looks normal, unlike the 12-11 04:40
+  one, but flag it.
+- **Lamp:** off since the outage. `vcc_mv` is 4712 from boot, against about 4860 lamp-on, and the level dropped
+  about 11, to 478.7, the usual lamp-off step. It was due on until about 00:53. Readings 478.7–483.1 to 19:45.
