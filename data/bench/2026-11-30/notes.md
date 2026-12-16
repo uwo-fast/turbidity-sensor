@@ -765,3 +765,25 @@ air band can't bias it. Both DI phases are lamp-on, hours apart, same assembly a
 - The Nano's CH340 link dropped during the syringe swap and would not stay up: the kernel log shows it attach to
   `ttyUSB0` and disconnect 1.6 s later. A loose connector or a tired cable, not software. It may also explain some of the
   11 brief `link_lost` events during the run.
+
+## Culture through the cleaned line, 12-16 14:32–14:37
+
+- **Clean-line DI clear, lamp on, throttle 0.8:** 867.0–867.4, matching the 866.3–867.9 at throttle 1.0. Throttle does not
+  shift the level.
+- **Culture, 6 bursts:** 567.0, 567.3, 567.6, 568.2, 568.5, 568.6. Air 457–469. Steady, SD 2–6 per burst.
+- **Against each phase's own clear** (which cancels the film):
+
+  | | Culture | Clear | A = −ln(L/clear) |
+  | --- | ---: | ---: | ---: |
+  | 12-15, fouled line, lamp on | 480.8 | 788.0 | 0.494 |
+  | 12-16, clean line, lamp on | 567.8 | 866.6 | 0.423 |
+
+- **The film alone predicted 529; it reads 568.** Attenuation fell 14.4 % in about 15.5 h. So the sampled culture is
+  genuinely thinner, on top of the line's recovery. By the run's fit that is OD 2.63 → 2.27, against a Cary of 2.945 on
+  12-15 12:46.
+- **Not settling:** the air was bubbling throughout.
+- **Context:** the lamp was off longer than usual overnight. The rig was stopped 00:08–12:58, so there are no
+  `vcc_mv` rows to time the switches; the lamp is on now. In stationary phase an extended dark period costs biomass to
+  respiration, which would show as a real drop.
+- **Deciding check:** a Cary draw at 14:40 on 12-16, before harvest and mixing. About 2.5 means the bulk culture thinned;
+  about 2.95 means the bulk is unchanged and the sampler sees a stratified layer.
