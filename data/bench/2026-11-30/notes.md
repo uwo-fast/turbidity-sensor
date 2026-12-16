@@ -729,3 +729,39 @@ from the final picks, `ok` bursts, baseline 430.6 (11-30 to 12-01):
   or discarded.
 - **For the paper:** this is a 10-minute maintenance step with ordinary lab consumables, no solvent and no spares. Worth
   stating as the counterpart to the fouling finding.
+
+## DI clear after cleaning, 12-16: the loss was all film
+
+Measured from the raw rows directly (median of the air cluster 380–560 and the liquid cluster 600–999), so the picker's
+air band can't bias it. Both DI phases are lamp-on, hours apart, same assembly apart from the cleaning.
+
+| | Air | DI water |
+| --- | ---: | ---: |
+| Before cleaning (12-16 04:30–04:48 UTC) | 405.8 | 788.0 |
+| After cleaning (18:04–18:20 UTC) | 463.1 | 866.3 |
+| Change | **+14.1 %** | **+9.9 %** |
+
+- **The live picks agree** once `air_reference` was raised to 465 (`near_air` 40) to follow the cleaned air level: three
+  bursts at 18:36–18:38 read 867.88, 867.81 and 867.75, SD 0.18–0.57, air 468.3–468.8. That is the tightest clear in the
+  run.
+- **Full recovery, and a little more.** The lamp on-to-off difference in DI is 6.2 counts, so the cleaned line is about
+  860.1 lamp-off, against the setup clear of 843.4: **+2.0 %**. All 61 counts lost over the run came back. Nothing was
+  permanently degraded and nothing was a change in the culture: it was film, removed with a damp wipe.
+- **Air-to-water transfer measured:** ln(866.3/788.0) / ln(463.1/405.8) = **0.72**. The water path sees about 0.72 of the
+  attenuation change the air path sees, which is why a bare air ratio over-corrects. This is the coefficient a drift
+  correction needs; it comes from one cleaning step, so treat it as provisional until a second one repeats it.
+- **Config for these phases:** `air_reference` 420 → 465 and `near_air` 50 → 40 at 13:40 (`rig.toml.di-dirty` keeps the
+  previous), throttle 0.8 → 1.0 at 13:45 (`rig.toml.t080-di`) after the syringe stalled.
+
+### Syringe life
+
+- **The disposable 5 mL syringe is spent** after one 15-day run, about 1400 draws, plus a soapy wash. It stalled at
+  throttle 0.8, which it had run all month, and still stalled at 1.0. I replaced it.
+- The syringe is outside the beam, so replacing it doesn't disturb the optical readings above.
+- **For the paper:** the syringe is a per-run consumable, and the line is a maintenance item, not permanent hardware.
+
+### USB link
+
+- The Nano's CH340 link dropped during the syringe swap and would not stay up: the kernel log shows it attach to
+  `ttyUSB0` and disconnect 1.6 s later. A loose connector or a tired cable, not software. It may also explain some of the
+  11 brief `link_lost` events during the run.
