@@ -638,7 +638,9 @@ edit before it: the 0.6 edit was made at 12-08 18:04 and applied at the 12-09 09
 - **Against the start:**
   - the setup DI clear, 843.4, was lamp-off; the lamp-off DI now reads 781.9, which is **−61.5 counts (−7.3 %, ΔA 0.076)**;
   - the line's clear fell over the run by about as much as the culture's unexplained late fall and more;
-  - it supports baseline drift in the line over a change in the culture. The barrel check decides whether it's fouling.
+  - *Revised 12-16:* this alone doesn't show drift built up over the run. A clear falling steadily to 781.9 makes the late
+    draws fit worse, not better: on all 25 draws the median error goes from 5.4 to 6.7 %. So the low clear may be something present only at the end: an unfinished flush, culture carried into the
+    beaker on the riser's outside, or a film that formed late.
 - **Caveats:**
   - one flush of about 30 min;
   - whether the DI beaker stayed clear of culture carried on the outside of the riser wasn't checked.
@@ -647,10 +649,12 @@ edit before it: the 0.6 edit was made at 12-08 18:04 and applied at the 12-09 09
   lamp off.
 - **Next (12-16):**
   1. photograph the barrel;
-  2. clean and refit the syringe;
-  3. DI clear through the clean line, about 15 min;
-  4. riser into the column, the culture through the clean line, about 15 min;
-  5. harvest and run the bench dilution series.
+  2. read last night's DI beaker on the Cary at OD750 against fresh DI, to check for carry-over;
+  3. clean and refit the syringe;
+  4. DI clear through the clean line, run until the creep is under about 1 count per 10 min;
+  5. if it still reads well below 843, clean the FEP tube in place and read the DI clear again;
+  6. riser into the column, the culture through the clean line, about 15 min;
+  7. harvest and run the bench dilution series.
 
 ## Final re-pick, whole run (12-16)
 
