@@ -678,3 +678,33 @@ edit before it: the 0.6 edit was made at 12-08 18:04 and applied at the 12-09 09
 - **Carry-over ruled out:** last night's DI beaker (4000 mL) read the same as fresh DI on the Cary.
 - **Reading:** the line was fouled at the end of the run, consistent with the low end clear (781.9 against 843.4). Whether
   it built up steadily or late is still open (see the 12-16 revision above).
+
+## The air reading tracks the fouling (12-16)
+
+Each burst logs an air level through the same tube, so a film in the beam should dim it too. Daily medians of `air_level`
+from the final picks, `ok` bursts, baseline 430.6 (11-30 to 12-01):
+
+| Day | Air median | Factor | 843.4 × factor |
+| --- | ---: | ---: | ---: |
+| 12-01 | 430.0 | 0.999 | 842.3 |
+| 12-03 | 428.7 | 0.996 | 839.7 |
+| 12-05 | 433.2 | 1.006 | 848.7 |
+| 12-06 | 427.8 | 0.994 | 838.0 |
+| 12-08 | 418.7 | 0.972 | 820.1 |
+| 12-10 | 420.1 | 0.976 | 822.8 |
+| 12-12 | 418.7 | 0.972 | 820.1 |
+| 12-14 | 410.1 | 0.953 | 803.4 |
+| 12-15 | 406.8 | 0.945 | 796.9 |
+| DI test | 404.9 | 0.940 | 793.1 |
+
+- **It predicts the end clear.** The DI test's own air level gives 793.1 against the measured DI clear of 788.4 lamp-on, a
+  0.6 % error. So the air channel measures the film without any extra hardware or a DI flush.
+- **The fouling is gradual, not late.** Air is flat to 12-06, then falls steadily, about −1 % a day from 12-07. That answers
+  the open question: the film builds from about day 6.
+- **But a simple multiplicative correction doesn't improve the OD fit.** Scaling the clear by the air factor per burst
+  gives OD = 0.023 + 5.613 A, R² 0.990 and RMS 9.5 %, against 0.100 + 5.111 A, R² 0.992 and RMS 5.8 % with a fixed clear.
+  The air path and the water path don't see the film alike: with air inside, the tube refracts differently, so the same
+  film doesn't attenuate both by the same factor.
+- **Reading:** the air channel is a good drift *monitor*, flagging fouling in-run and sizing the end clear to under 1 %. It
+  is not, as a bare ratio, a drift *correction*. A correction needs the air-to-water transfer measured, which the bench
+  dilution series through the cleaned line can start.
