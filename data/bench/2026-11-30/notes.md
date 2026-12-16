@@ -697,14 +697,21 @@ from the final picks, `ok` bursts, baseline 430.6 (11-30 to 12-01):
 | 12-15 | 406.8 | 0.945 | 796.9 |
 | DI test | 404.9 | 0.940 | 793.1 |
 
-- **It predicts the end clear.** The DI test's own air level gives 793.1 against the measured DI clear of 788.4 lamp-on, a
-  0.6 % error. So the air channel measures the film without any extra hardware or a DI flush.
+- **It predicts the end clear, within about 2 %.** Lamp states must match: 843.4 is a lamp-off clear, so compare lamp-off
+  air. Early lamp-off air (12-01 to 12-05) is 428.3 and the DI test's lamp-off air is 404.5, a factor of 0.944. That gives
+  843.4 × 0.944 = 796.5 against the measured 781.9, so **+1.9 %, 15 counts high**. (An earlier note here said 0.6 %; that
+  mixed lamp states.) So the air channel sizes the film to a few per cent
+  with no extra hardware and no DI flush.
 - **The fouling is gradual, not late.** Air is flat to 12-06, then falls steadily, about −1 % a day from 12-07. That answers
   the open question: the film builds from about day 6.
-- **But a simple multiplicative correction doesn't improve the OD fit.** Scaling the clear by the air factor per burst
-  gives OD = 0.023 + 5.613 A, R² 0.990 and RMS 9.5 %, against 0.100 + 5.111 A, R² 0.992 and RMS 5.8 % with a fixed clear.
-  The air path and the water path don't see the film alike: with air inside, the tube refracts differently, so the same
-  film doesn't attenuate both by the same factor.
-- **Reading:** the air channel is a good drift *monitor*, flagging fouling in-run and sizing the end clear to under 1 %. It
-  is not, as a bare ratio, a drift *correction*. A correction needs the air-to-water transfer measured, which the bench
-  dilution series through the cleaned line can start.
+- **A fit on this run can't judge the correction.** Scaling the clear by the air factor per burst gives
+  OD = 0.023 + 5.613 A, R² 0.990 and RMS 9.5 %, against 0.100 + 5.111 A, R² 0.992 and RMS 5.8 % with a fixed clear. But in
+  a growth run time and OD rise together, so a fit on the same run's draws absorbs a slow drift into its coefficients and a
+  fixed clear always wins. This comparison is not evidence either way. The fair test applies
+  an independent calibration, column-run-1's or the 12-16 bench series, with and without the correction.
+- **Why a bare ratio may still not transfer:** with air inside, the tube refracts differently than with water, so the same
+  film need not attenuate both by the same factor. The transfer is measurable: with the DI clear and its air level taken
+  before and after the tube is cleaned, water factor = clear_after / clear_before, air factor = air_after / air_before,
+  and the transfer is their ratio. Log `air_level` in both phases.
+- **Reading:** the air channel is a good drift *monitor*: it flags fouling in-run and sizes the end clear to about 2 %.
+  Whether a bare ratio also *corrects* for drift is untested; the before-and-after clears today give the transfer.
