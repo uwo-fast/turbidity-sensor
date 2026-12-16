@@ -581,3 +581,21 @@ edit before it: the 0.6 edit was made at 12-08 18:04 and applied at the 12-09 09
 - **DI test:** 30 min or more of DI bursts with the lamp as it is (on), then 3 × 30 min of lamp off, on, off. The lamp
   state comes from `vcc_mv`.
 - **After:** stop, remove the syringe, record the barrel, final pull of the end data.
+
+## Cary samples, 12-13 to 12-15 (entered 12-15)
+
+- **4 rows added.** The 12-13 11:48 and 12-14 00:29 draws are at 1:12; the 12-15 00:49 and 12:46 draws at 1:13. Replicate CV
+  0.21–0.40 %.
+- **OD750:**
+  - 2.925 (12-13 00:02, already logged)
+  - 2.955 (12-13 11:48)
+  - 2.994 (12-14 00:29)
+  - 2.931 (12-15 00:49)
+  - 2.945 (12-15 12:46)
+- **Plateau by Cary:** +2.4 % from 12-13 00:02 to 12-14 00:29, then −2.1 % to 12-15 00:49. That is under 5 % for 2 days
+  running: stationary phase at OD about 2.93–2.99 from 12-13.
+- **The sensor kept falling while the Cary held:**
+  - The nearest-burst level went from 502.5 (12-13 00:02) to 484.1 (12-15 00:41), both lamp-on, an A rise of 0.037.
+  - The provisional fit reads that as about +0.19 OD; the Cary moved +0.006.
+  - So from 12-13 the sensor drifts with no growth: about −9 counts a day. That fits the baseline drift in the clear-reference
+    question, and the barrel fouling seen in reactor-run-1. The end-of-run DI clear and the barrel check should tell which.
