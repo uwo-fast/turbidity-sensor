@@ -578,8 +578,11 @@ edit before it: the 0.6 edit was made at 12-08 18:04 and applied at the 12-09 09
   3. Riser into a beaker of DI.
   4. Swap in `~/rig/end-clear.toml` (prepared 12-15): the same as `rig.toml` (throttle 0.8, air 420 ± 40) except
      `data_dir` `~/rig-data/algae-run-2-end`, `period_s` 60 and `start_delay_s` 5.
-- **DI test:** 30 min or more of DI bursts with the lamp as it is (on), then 3 × 30 min of lamp off, on, off. The lamp
-  state comes from `vcc_mv`.
+- **DI test, before any cleaning:** riser straight from the culture into DI, nothing rinsed, opened or wiped. 30 min or
+  more of DI bursts with the lamp as it is (on), then 3 × 30 min of lamp off, on, off. The lamp state comes from `vcc_mv`.
+  The first DI clear is the one that decides drift against the culture.
+- **Second DI clear, after cleaning:** after the barrel check, clean the syringe and refit it, then 20–30 min of DI bursts
+  in the same folder, with the lamp state noted.
 - **After:** stop, remove the syringe, record the barrel, final pull of the end data.
 
 ## Cary samples, 12-13 to 12-15 (entered 12-15)
@@ -597,5 +600,8 @@ edit before it: the 0.6 edit was made at 12-08 18:04 and applied at the 12-09 09
 - **The sensor kept falling while the Cary held:**
   - The nearest-burst level went from 502.5 (12-13 00:02) to 484.1 (12-15 00:41), both lamp-on, an A rise of 0.037.
   - The provisional fit reads that as about +0.19 OD; the Cary moved +0.006.
-  - So from 12-13 the sensor drifts with no growth: about −9 counts a day. That fits the baseline drift in the clear-reference
-    question, and the barrel fouling seen in reactor-run-1. The end-of-run DI clear and the barrel check should tell which.
+  - So from 12-13 the sensor falls about 9 counts a day with no OD750 change. It is undecided whether this is baseline drift
+    in the line (fouling) or the culture changing optically in stationary phase. The DI clear taken before any cleaning
+    decides it: a clear fallen by about the same amount means drift; a clear near 843.4 means the culture.
+  - The 06–12 h medians were already falling 10–17 counts a day from 12-09, before the Cary plateau. Reactor-run-1's head showed no drift over 9 days (−0.15 counts a day), so the line, not the head, is the
+    suspect.
