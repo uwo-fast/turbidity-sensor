@@ -666,3 +666,15 @@ edit before it: the 0.6 edit was made at 12-08 18:04 and applied at the 12-09 09
   narrower band was only needed live, for the rig's own picks near the edge.
 - **Exclusions stay as before:** the `aborted` bursts (12-03 10:46, 12-15 18:30), 12-11 04:40, and the `clock_synced = 0`
   rows.
+
+## Line inspection, 12-16
+
+- **Fouled** (photos to be filed):
+  - green speckled deposit on the inside wall of the clear tube between the luer adapter and the steel riser, densest near
+    the riser end;
+  - green streaks on the syringe barrel at the plunger (flange) end;
+  - a yellow-green tint in the luer hub.
+- **Column-run-1's line, the shorter run, for comparison:** a much lighter, sparse speckle in the same tube.
+- **Carry-over ruled out:** last night's DI beaker (4000 mL) read the same as fresh DI on the Cary.
+- **Reading:** the line was fouled at the end of the run, consistent with the low end clear (781.9 against 843.4). Whether
+  it built up steadily or late is still open (see the 12-16 revision above).
