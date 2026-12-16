@@ -715,3 +715,17 @@ from the final picks, `ok` bursts, baseline 430.6 (11-30 to 12-01):
   and the transfer is their ratio. Log `air_level` in both phases.
 - **Reading:** the air channel is a good drift *monitor*: it flags fouling in-run and sizes the end clear to about 2 %.
   Whether a bare ratio also *corrects* for drift is untested; the before-and-after clears today give the transfer.
+
+## Cleaning the line, 12-16 — worked first time
+
+- **Beam position:** the beam crosses the upper half of the exposed tube window, nearer the luer barb and away from the
+  silicone sleeve at the steel riser. The deposit is present there but lighter; the dense band sits at the riser end,
+  outside the beam.
+- **Syringe:** soaked in a beaker of soapy water, flushed in and out, rinsed with DI.
+- **Luer barb and FEP tube:** a delicate task wipe (Kimwipe) pulled through. The wipe is folded to a diagonal corner;
+  that leading corner is slightly damp and wipes the deposit off, and the dry remainder follows and dries the bore.
+- **Silicone sleeve and steel riser:** soapy water, then rinsed.
+- **Result:** all parts came clean, with the green visible on the used wipe. No part needed replacing, so nothing was cut
+  or discarded.
+- **For the paper:** this is a 10-minute maintenance step with ordinary lab consumables, no solvent and no spares. Worth
+  stating as the counterpart to the fouling finding.
