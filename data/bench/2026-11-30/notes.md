@@ -605,3 +605,20 @@ edit before it: the 0.6 edit was made at 12-08 18:04 and applied at the 12-09 09
     decides it: a clear fallen by about the same amount means drift; a clear near 843.4 means the culture.
   - The 06–12 h medians were already falling 10–17 counts a day from 12-09, before the Cary plateau. Reactor-run-1's head showed no drift over 9 days (−0.15 counts a day), so the line, not the head, is the
     suspect.
+
+## End of column-run-2 (12-15)
+
+- **Stopped  at 23:01:42 on 12-15**, 15.03 days after the logger start. The last culture burst was 23:00:37, `ok`.
+  The riser was still in the culture, and the barrel photo, the final Cary draw and the dry weight draws were done
+  before it moved.
+- **Final pull:**
+  - copied over the network after the stop, matching the checksums taken on the Pi;
+  - `raw-20261214.csv` (now the full day), `raw-20261215.csv` and `raw-20261216.csv` (to 04:01 UTC);
+  - `summary.csv`, `events.csv`, and `rig.toml` as run (throttle 0.8, air 420 ± 40, period 900 s; kept on the Pi as
+    `rig.toml.run2-final`);
+  - `SHA256SUMS` regenerated;
+  - the earlier files and the 12-14 export are exact prefixes of the new ones.
+- **Totals:** 1396 bursts, 11-30 22:16 to 12-15 23:00. 1384 `ok`, 7 `thin` (12-10 night), 3 `aborted`, 2 `no_sample`.
+  11 `link_lost` events.
+- **New `aborted` burst at 18:30:41 on 12-15:** `link_lost` (no rows for 3 s) during the burst, relinked at 18:30:42;
+  770 rows, level 478.4. Leave it out.
