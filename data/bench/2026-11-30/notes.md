@@ -651,3 +651,14 @@ edit before it: the 0.6 edit was made at 12-08 18:04 and applied at the 12-09 09
   3. DI clear through the clean line, about 15 min;
   4. riser into the column, the culture through the clean line, about 15 min;
   5. harvest and run the bench dilution series.
+
+## Final re-pick, whole run (12-16)
+
+- **`rig-data/picked-algae-run-2.csv`** now covers all 1396 bursts, picked with air 420 ± 50 (the final `rig.toml` with
+  `near_air` 50). 1395 `ok`, 1 `no_motion` (12-05 10:46). The earlier 1253 picks are unchanged.
+- **Don't use 420 ± 40 for the whole run.** Wet air reached 455–462 on 12-03 and 12-04, so the 380–460 band takes air
+  stretches as sample: 12-04 14:16 reads 484.2 instead of 731.4, and 15:31 reads 656.1 instead of 733.9.
+- **420 ± 50 picks the late nights too:** after 12-14 17:50 every burst is `ok` under both bands, within 0.75 counts. The
+  narrower band was only needed live, for the rig's own picks near the edge.
+- **Exclusions stay as before:** the `aborted` bursts (12-03 10:46, 12-15 18:30), 12-11 04:40, and the `clock_synced = 0`
+  rows.
