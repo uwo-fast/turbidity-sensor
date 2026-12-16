@@ -622,3 +622,32 @@ edit before it: the 0.6 edit was made at 12-08 18:04 and applied at the 12-09 09
   11 `link_lost` events.
 - **New `aborted` burst at 18:30:41 on 12-15:** `link_lost` (no rows for 3 s) during the burst, relinked at 18:30:42;
   770 rows, level 478.4. Leave it out.
+
+## End-of-run DI clear, before any cleaning (12-15/16)
+
+- **Setup:** riser straight from the culture into a beaker of DI at about 23:26. Nothing was rinsed, opened or wiped.
+  Config `end-clear.toml`: the run's settings but `period_s` 60, data in `rig-data/algae-run-2-end/`. Started 23:28:41,
+  stopped 00:08:20. 40 bursts: 39 `ok`, 1 `no_motion` (23:59).
+- **Flush:** the first burst (23:29) read 774.7, SD 22.5, still clearing culture. It was steady from 23:30.
+- **Lamp on, 23:30–23:48** (`vcc_mv` about 4862): 17 bursts, median **788.4**, SD 2.1, range 785.5–793.4, still creeping
+  up about 5 counts over the 18 min. Last 5 bursts: median 789.8.
+- **Lamp off by hand at 23:48:06** (`vcc_mv` 4855 → 4732).
+- **Lamp off, 23:50–00:08** (`vcc_mv` about 4724): 18 bursts, median **781.9**, SD 2.9, range 775.6–788.2.
+- **Lamp step in DI:** about −6.5 to −8, against about −7 to −10 in the culture. Most or all of the culture's lamp step is
+  in the head and supply, not the culture.
+- **Against the start:**
+  - the setup DI clear, 843.4, was lamp-off; the lamp-off DI now reads 781.9, which is **−61.5 counts (−7.3 %, ΔA 0.076)**;
+  - the line's clear fell over the run by about as much as the culture's unexplained late fall and more;
+  - it supports baseline drift in the line over a change in the culture. The barrel check decides whether it's fouling.
+- **Caveats:**
+  - one flush of about 30 min;
+  - whether the DI beaker stayed clear of culture carried on the outside of the riser wasn't checked.
+- **Motion:** the 23:59 `no_motion` and several bursts with fewer rows (87–134 from 00:00) suggest the syringe is sticking.
+- **Left overnight:** stopped 00:08:20, the syringe parked down and empty, the riser in DI, the air on in the column, the
+  lamp off.
+- **Next (12-16):**
+  1. photograph the barrel;
+  2. clean and refit the syringe;
+  3. DI clear through the clean line, about 15 min;
+  4. riser into the column, the culture through the clean line, about 15 min;
+  5. harvest and run the bench dilution series.
