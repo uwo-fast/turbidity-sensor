@@ -383,7 +383,8 @@ Totals at 12-11 08:25: 955 `ok`, 2 `aborted`, 7 `thin`, 2 `no_sample`.
 
 ## Throttle 0.8 (12-14)
 
-- **Why:** the crank slowed again at 0.7. Debounced draw-to-draw period (median per burst, from the air-to-liquid crossings in the raw rows): 4.30 s on 12-11 after the change, 5.28 s over 12-14 00:00–00:32.
+- **Why:** the crank slowed again at 0.7. Debounced draw-to-draw period (median per burst, from the air-to-liquid
+  crossings in the raw rows; script not yet committed): 4.30 s on 12-11 after the change, 5.28 s over 12-14 00:00–00:32.
 - **Change:** `rig.toml` throttle 0.7 → 0.8, with the old file kept as `rig.toml.t070-backup`. I
   restarted at 00:45:49 on 12-14.
 - **First burst** at 0.8, 00:46:19–00:46:38: `ok`, 491.6, 281 rows, period 4.44 s. The level is unchanged
@@ -495,7 +496,8 @@ Run 1 had DI top-ups and lost air on 11-09.
 - panel a, Cary OD against A with both runs' fits;
 - panel b, Cary OD over time for both runs, on a log scale.
 
-
+**To do:** commit the scripts that produce this figure and the picks, as run 1 does in `../2026-11-05/figures/`.
+Until then the figure is not reproducible from this repo.
 - **End-of-run procedure (12-14):** the DI clear through the same line, with the 3 × 30 min lamp on/off test in DI,
   before the sampler comes off or the tube is wiped.
 
