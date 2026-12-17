@@ -823,4 +823,10 @@ air band can't bias it. Both DI phases are lamp-on, hours apart, same assembly a
   `vcc_mv` beside every reading, so the coupling is detectable after the fact in anyone's data. Best practice is a
   separate supply or proper power management; this documents what happens when that is not available.
 - **Normalising it is not a single multiplier.** The step per mV grows as the sample gets denser: about 0.015 counts/mV
-  at a clear blank, rising to about 0.09 at mid density. The bench series of 12-16 measures this at five levels.
+  at a clear blank on A2, rising to about 0.09 at mid density; the blank figure rests on two dark bursts and should be
+  taken from the finished 12-16 bench series, which measures this at five levels. Quote the head with the figure: A1 in
+  DI gives 0.03–0.06 counts/mV.
+- **Verdict counts.** The live `summary.csv` records 1384 `ok`, 7 `thin`, 3 `aborted`, 2 `no_sample`; the offline re-pick
+  gives 1395 `ok` and 1 `no_motion`. Both are right: `pick_samples.py` does not model `aborted`, which is a link-loss
+  condition rather than a picking outcome, so those three re-pick as `ok`. Use the live verdicts for what the rig did and
+  the re-pick for levels; exclude the aborted bursts either way.
