@@ -5,8 +5,13 @@ Writes ../rig-data/picked-algae-run-2.csv. Standard library only.
 
     python3 repick.py
 
-The picker is rig/pi/pick_samples.py, unchanged. The config is the rig.toml stored beside the
-raw logs, so the picks follow the settings the run finished with (air 420 +/- 50, throttle 0.8).
+The picker is rig/pi/pick_samples.py, unchanged. The config is pick-analysis.toml beside this
+script, NOT the as-run rig.toml: the rig ended on air 420 +/- 40, which was narrowed on 12-14 so
+the live picks would keep working as the culture darkened, and that band mis-picks the early run,
+where wet air reached 455-462. On 12-04 it takes air as sample (14:16 reads 484 instead of 731,
+15:31 reads 656 instead of 734). The analysis uses 420 +/- 50 for every day, which picks the whole
+run, including the late nights, within 0.75 counts of the narrower band.
+
 `aborted` is a link-loss condition the picker does not model, so the three aborted bursts come
 back as `ok` here; take verdicts from summary.csv and levels from this file.
 """
@@ -24,7 +29,7 @@ OUT = HERE.parent / "rig-data" / "picked-algae-run-2.csv"
 
 
 def main():
-    config = DATA / "rig.toml"
+    config = HERE / "pick-analysis.toml"
     raws = sorted(DATA.glob("raw-*.csv.gz"))
     if not raws:
         sys.exit(f"no raw logs under {DATA}")
