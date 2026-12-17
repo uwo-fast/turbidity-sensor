@@ -110,7 +110,7 @@ Same rig as run 1 (`../2026-11-05/notes.md`), with new printed parts.
 
 ## Run
 
-- **22:15:52:** `turbidity-rig` enabled and started : a 900 s period, data in
+- **22:15:52:** `turbidity-rig` enabled and started: a 900 s period, data in
   `~/rig-data/algae-run-2/`. It linked to the Nano at 22:15:54.
 - **22:16:41:** first burst `ok`, 831.0, SD 1.2, 305 rows, air 451.
 - **Power:** the Pi and the motor supply still share a strip.
@@ -139,7 +139,7 @@ Same rig as run 1 (`../2026-11-05/notes.md`), with new printed parts.
   - Steps already logged can be corrected from `vcc_mv`, which is in every row.
   - **Decision (12-01):** the lamp stays on the shared strip for the whole run, and nothing
     is moved while the culture runs. The steps will be corrected in the analysis from `vcc_mv`.
-- **22:49:41:** `turbidity-view` restarted . It had read `data_dir` when it started on 11-29,
+- **22:49:41:** `turbidity-view` restarted. It had read `data_dir` when it started on 11-29,
   so it was showing the missing `algae-run-2-setup/summary.csv`. It now shows
   `algae-run-2/summary.csv`. The rig itself was unaffected.
 
@@ -227,7 +227,7 @@ DI dilution steps chosen to keep reads at about 0.2–0.27.
   apart. Every burst still read `ok`.
 - **`rig.toml` set to `throttle = 0.6`** on 12-08 18:04; the old file is kept as
   `rig.toml.t050-backup`. The kick is unchanged at 1.0 for 1 s.
-- **Restarted  at 09:58:30 on 12-09** (`start: throttle 0.6, period 900 s`), so 0.5 ran until
+- **Restarted at 09:58:30 on 12-09** (`start: throttle 0.6, period 900 s`), so 0.5 ran until
   the 09:46 burst. Overnight 12-08 to 12-09 at 0.5: every burst `ok`, turns of 6.4–6.6 s.
 - **First burst at 0.6, 09:59:00–09:59:19:** `ok`, 555.3, 270 rows, turn 4.88 s. The previous burst
   (09:46, at 0.5) read 557.5, so the change shows no step. Bursts now land at about :14, :29, :44
@@ -273,7 +273,7 @@ From 00:44 to 02:59 on 12-10, 9 bursts in a row failed: 7 `thin` (5–18 still r
     (12-11); the median is 0.
   - Air with the new band: 394–449, and 407–459 over the whole run.
 - **Live change:** `rig.toml` set to `air_reference = 420.0` and `near_air = 50.0` (band
-  370–470); the old file is kept as `rig.toml.air466-backup`. Restarted  at 11:09:27 on 12-11,
+  370–470); the old file is kept as `rig.toml.air466-backup`. Restarted at 11:09:27 on 12-11,
   between bursts. The first burst, 11:09:57–11:10:16, read `ok`: 535.7, 192 rows, air 425.0.
 - **For the analysis:** re-pick the whole run with the 420/50 band. The raw data is complete. The
   `summary.csv` levels before 11:09 on 12-11 used the 466/60 band.
@@ -289,7 +289,7 @@ Totals at 12-11 08:25: 955 `ok`, 2 `aborted`, 7 `thin`, 2 `no_sample`.
   (5.42–5.56 s between draws at 08:25).
 - **Raised to 0.7.** `rig.toml` set at 08:45; the 0.6 file is kept as
   `rig.toml.t060-backup`. The kick is unchanged at 1.0 for 1 s.
-- **Restarted  at 08:47:53.** The first burst at 0.7 ran 08:48:23–08:48:42: `ok`, 542.9, 208
+- **Restarted at 08:47:53.** The first burst at 0.7 ran 08:48:23–08:48:42: `ok`, 542.9, 208
   rows, with draws 4.2–4.5 s apart. Bursts now land at about :03, :18, :33 and :48.
 - **Lamp:** the power cut reset the timer, so the lamp didn't come on at 08:40. It came on at 08:46:25
   by the `vcc_mv` step from 4712 to 4855; my note was about 08:40, and I agree with the logged
@@ -530,7 +530,7 @@ edit before it: the 0.6 edit was made at 12-08 18:04 and applied at the 12-09 09
 
 ## Power outage, 12-14 18:00–18:30
 
-- **Reported :** power out about 18:00–18:30 on 12-14. Unplanned; the Pi was not shut down cleanly.
+- **Reported:** power out about 18:00–18:30 on 12-14. Unplanned; the Pi was not shut down cleanly.
 - **Last burst before:** 17:51:30, `ok`, 489.4. Missed: the 18:06 and 18:21 bursts.
 - **Boot:** the Pi booted at 18:29:27, NTP synced and the service started by itself.
   - The `start` and `linked` events carry stale stamps, 22:56:58–22:57:00 UTC (really about 18:29 EST).
@@ -608,7 +608,7 @@ edit before it: the 0.6 edit was made at 12-08 18:04 and applied at the 12-09 09
 
 ## End of column-run-2 (12-15)
 
-- **Stopped  at 23:01:42 on 12-15**, 15.03 days after the logger start. The last culture burst was 23:00:37, `ok`.
+- **Stopped at 23:01:42 on 12-15**, 15.03 days after the logger start. The last culture burst was 23:00:37, `ok`.
   The riser was still in the culture, and the barrel photo, the final Cary draw and the dry weight draws were done
   before it moved.
 - **Final pull:**
@@ -707,7 +707,7 @@ from the final picks, `ok` bursts, baseline 430.6 (11-30 to 12-01):
 - **A fit on this run can't judge the correction.** Scaling the clear by the air factor per burst gives
   OD = 0.023 + 5.613 A, R² 0.990 and RMS 9.5 %, against 0.100 + 5.111 A, R² 0.992 and RMS 5.8 % with a fixed clear. But in
   a growth run time and OD rise together, so a fit on the same run's draws absorbs a slow drift into its coefficients and a
-  fixed clear always wins. This comparison is not evidence either way. The fair test applies
+  fixed clear always wins. This comparison is not evidence either way . The fair test applies
   an independent calibration, column-run-1's or the 12-16 bench series, with and without the correction.
 - **Why a bare ratio may still not transfer:** with air inside, the tube refracts differently than with water, so the same
   film need not attenuate both by the same factor. The transfer is measurable: with the DI clear and its air level taken
