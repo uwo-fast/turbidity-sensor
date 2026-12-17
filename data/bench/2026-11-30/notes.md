@@ -443,7 +443,7 @@ Cary draws used: 21 solid ones.
 
 | Fit | R² | RMS error |
 | --- | ---: | ---: |
-| Linear, lamp-corrected: OD = 0.087 + 5.157 A | 0.993 | 6.5 % (0.072 OD) |
+| Linear, lamp-corrected: OD = 0.096 + 5.131 A | 0.993 | 6.5 % (0.072 OD) |
 | Linear, single clear 853.8 | 0.993 | 7.4 % |
 | Power law, lamp-corrected: OD = 4.71 A^0.87 | 0.988 | 7.2 % |
 
@@ -496,8 +496,10 @@ Run 1 had DI top-ups and lost air on 11-09.
 - panel a, Cary OD against A with both runs' fits;
 - panel b, Cary OD over time for both runs, on a log scale.
 
-**To do:** commit the scripts that produce this figure and the picks, as run 1 does in `../2026-11-05/figures/`.
-Until then the figure is not reproducible from this repo.
+The scripts are in `figures/`: `repick.py` for the picks, `agreement_plot.py` for the figure and the fit,
+`crank_period.py` for the crank period. Standard library only, reading only from this repository; see
+`figures/README.md`. The fit quoted above is this script's output; an earlier draft of these notes said
+0.087 + 5.157 A, from a version that mixed picking configs across days.
 - **End-of-run procedure (12-14):** the DI clear through the same line, with the 3 × 30 min lamp on/off test in DI,
   before the sampler comes off or the tube is wiped.
 
