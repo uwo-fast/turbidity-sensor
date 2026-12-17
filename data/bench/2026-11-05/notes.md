@@ -208,10 +208,27 @@ Logger data in `~/rig-data/algae-run-1/` on the Pi, 2-minute cycles while inocul
   read. The 10-29 `c0250` re-read did the same (0.950 undiluted, 1.06 diluted 1:1), so the Cary reads low from about 0.7, well
   below the 0.97 where it clearly saturates. Use the diluted value: 0.787, ×1.8 from 0.436 in about 12.5 h, a doubling time of
   about 15 h. Dilute samples to read about 0.5 or below from here; Saturday's undiluted 0.560 may be slightly low.
-- **Lamp switch times, 11-08/09:** off at 00:00, on at 09:30 (meant 08:00). Neither head steps at the switch second in the 1 Hz
-  rows between bursts (A1 about 880.5–881.6 across both), so no direct leak of lamp light is seen. But A2's picked culture
-  level moved at the first burst after each switch: about 793 before 00:00 to about 785 at 00:13, rising slowly to about 795 by
-  09:28; about 795 before 09:30 to about 807 at 09:43, then 806 and 804. Cause not known.
+- **Lamp switch times, 11-08/09:** off at 00:00, on at 09:30 (meant 08:00). A2's picked culture level moved at the first
+  burst after each switch: about 793 before 00:00 to about 785 at 00:13, rising slowly to about 795 by 09:28; about 795
+  before 09:30 to about 807 at 09:43, then 806 and 804.
+- **Cause of the lamp step: the shared supply. Settled 2026-12-16; this entry previously said "neither head steps at the
+  switch second ... so no direct leak of lamp light is seen" and left the cause unknown. That was read from the single
+  switch second, which is too narrow.** Taking medians of the 1 Hz idle rows over 2 minutes either side of each switch, A1
+  — the control head in DI, in its own sealed case, on the same Nano and supply, never touching the column — steps every
+  time:
+
+  | Switch | Bus | A1 (DI, untouched) | A2 (sampler) |
+  | --- | ---: | ---: | ---: |
+  | 11-11 08:26 | +141 mV | +5.13 | +8.94 |
+  | 11-12 08:26 | +141 mV | +5.13 | +12.06 |
+  | 11-14 08:27 | +134 mV | +5.75 | +9.15 |
+  | 11-15 08:27 | +131 mV | +6.63 | +13.22 |
+  | 11-16 08:27 | +128 mV | +7.25 | +8.53 |
+
+  A1's sample never changed and its case is light-tight, so the step cannot be optical. The lamp shares the USB supply
+  with the Pi and Nano, the rail moves about 130–141 mV at each switch, and both heads follow it. The step is electrical.
+  Note the sensitivity differs by head and signal level (A1 about 0.6 %, A2 about 1.2 % for the same rail change), so a
+  single multiplier does not normalise it.
 - **OD750, 11-09 10:20:** diluted 1:1, 0.4043 and 0.4004 (×2: 0.809, 0.801); diluted 1:2, 0.2819 and 0.2725 (×3: 0.846, 0.818).
   The 1:2 reads come out about 3 % above the 1:1, so the Cary already reads slightly low near 0.40: dilute to about 0.2–0.3.
   About 0.80–0.83, up 2–6 % from 0.787 at 23:30, while A2 read about 804 at 10:13 against about 793 then: on this night the

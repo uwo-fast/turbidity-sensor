@@ -730,7 +730,12 @@ from the final picks, `ok` bursts, baseline 430.6 (11-30 to 12-01):
 - **For the paper:** this is a 10-minute maintenance step with ordinary lab consumables, no solvent and no spares. Worth
   stating as the counterpart to the fouling finding.
 
-## DI clear after cleaning, 12-16: the loss was all film
+## DI clear after cleaning, 12-16
+
+> **Confounded (noted 12-16).** Cleaning required the FEP tube to be taken out of the case and refitted, so it is
+> shifted and rotated relative to the beam. Every before-and-after comparison below therefore spans both a cleaning and
+> a geometry change, and the two cannot be separated. Read the numbers as measured, not as the effect of the film. The
+> 0.72 air-to-water transfer and the "2 % better than the setup clear" both carry this caveat.
 
 Measured from the raw rows directly (median of the air cluster 380–560 and the liquid cluster 600–999), so the picker's
 air band can't bias it. Both DI phases are lamp-on, hours apart, same assembly apart from the cleaning.
@@ -768,6 +773,9 @@ air band can't bias it. Both DI phases are lamp-on, hours apart, same assembly a
 
 ## Culture through the cleaned line, 12-16 14:32–14:37
 
+> **Confounded the same way:** the optical path was reassembled between the run and this reading, so the attenuation
+> comparison against the run cannot be attributed to the film. The Cary pairing (OD 2.940) is unaffected.
+
 - **Clean-line DI clear, lamp on, throttle 0.8:** 867.0–867.4, matching the 866.3–867.9 at throttle 1.0. Throttle does not
   shift the level.
 - **Culture, 6 bursts:** 567.0, 567.3, 567.6, 568.2, 568.5, 568.6. Air 457–469. Steady, SD 2–6 per burst.
@@ -787,3 +795,32 @@ air band can't bias it. Both DI phases are lamp-on, hours apart, same assembly a
   respiration, which would show as a real drop.
 - **Deciding check:** a Cary draw at 14:40 on 12-16, before harvest and mixing. About 2.5 means the bulk culture thinned;
   about 2.95 means the bulk is unchanged and the sampler sees a stratified layer.
+
+## Reassembly changes the optical path (12-16)
+
+- Cleaning means removing the FEP tube from the case and refitting it, so it shifts and rotates in the beam. The tube is
+  the cuvette; its placement is part of the calibration.
+- **Consequence:** nothing measured after the 12-16 cleaning is directly comparable with the run, and the bench series run
+  after it calibrates the current assembly, not the one that produced the run's 1396 bursts.
+- **Open and cheap to settle:** a reassembly repeatability test. Take a DI clear, disassemble and refit exactly as for
+  cleaning, repeat 3–4 times. The spread gives the geometry term. If it is a count or two, calibration survives cleaning
+  and the comparisons above become usable; if it is per cent, a calibration must follow each cleaning.
+- Run 1 and run 2 also used different printed cases and tubes (same board and adapter), so their calibrations are not
+  expected to match: run 1 slope 4.47, run 2 5.12, with air baselines 470.9 and 430.6.
+
+## The lamp step is the shared supply, settled 12-16
+
+- The lamp, Pi and Nano share one USB supply block; the motor HAT is on its own 12 V supply and its own outlet. The rail
+  moves 123–164 mV at each lamp switch and the reading steps with it.
+- **Proof, from run 1's own data:** A1, a second head in DI inside its own sealed case, on the same Nano and rail, never
+  touching the column, steps at every switch (+5.1 to +7.3 counts for +128 to +141 mV). Its sample never changed and its
+  case is light-tight, so the step cannot be optical. See `../2026-11-05/notes.md`.
+- **History, for the write-up:** the step was first seen in run 1 and attributed to light passing through the grey
+  printed case. The sampler was reprinted in black for run 2 to block it, and the step persisted; that refuted the
+  optical hypothesis before run 2 began. The supply coupling was identified partway through run 2, and the shared block
+  was deliberately left in place for consistency within the run.
+- **Why it is worth characterising rather than hiding:** shared supplies are common in low-cost builds, and the rig logs
+  `vcc_mv` beside every reading, so the coupling is detectable after the fact in anyone's data. Best practice is a
+  separate supply or proper power management; this documents what happens when that is not available.
+- **Normalising it is not a single multiplier.** The step per mV grows as the sample gets denser: about 0.015 counts/mV
+  at a clear blank, rising to about 0.09 at mid density. The bench series of 12-16 measures this at five levels.
