@@ -800,10 +800,16 @@ air band can't bias it. Both DI phases are lamp-on, hours apart, same assembly a
   | 12-15, fouled line, lamp on | 480.8 | 788.0 | 0.494 |
   | 12-16, clean line, lamp on | 567.8 | 866.6 | 0.423 |
 
-- **The film alone predicted 529; it reads 568.** Attenuation fell 14.4 % in about 15.5 h. So the sampled culture is
-  genuinely thinner, on top of the line's recovery. By the run's fit that is OD 2.63 → 2.27, against a Cary of 2.945 on
-  12-15 12:46.
-- **Not settling:** the air was bubbling throughout.
+- **The film alone predicted 529; it reads 568.** Attenuation fell 14.4 % in about 15.5 h against each phase's own clear.
+- **Settled value:** the reading drifted down for about 20 min after the riser went back in, then held. Over 14:32–16:32
+  it is 563–565, and the two-hour settled value is **563.1**, spread about 1 count. Use that, not the 567–568 taken while
+  it was still equilibrating.
+- **The culture had not changed.** A Cary draw at 14:42, paired with the burst at that moment (566.97), gave **OD 2.940**
+  against 2.945 on 12-15 12:46: **−0.16 %**. The air was bubbling throughout, so there was no settling either. An earlier
+  version of this entry concluded the sampled culture was "genuinely thinner"; that is wrong and the Cary disproves it.
+- **What the difference is instead:** the optical path was reassembled between the two readings, so the comparison spans a
+  cleaning *and* a geometry change. It cannot be attributed to the film, and the 1.73 × "fouling bias" reading of it was
+  withdrawn (see below).
 - **Context:** the lamp was off longer than usual overnight. The rig was stopped 00:08–12:58, so there are no
   `vcc_mv` rows to time the switches; the lamp is on now. In stationary phase an extended dark period costs biomass to
   respiration, which would show as a real drop.
