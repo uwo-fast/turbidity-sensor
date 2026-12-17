@@ -526,6 +526,16 @@ The scripts are in `figures/`: `repick.py` for the picks, `agreement_plot.py` fo
 | 12-11 11:09:27 | air 466 ± 60 → 420 ± 50 | `rig.toml.air466-backup` | 12-10 night bursts failed in the air band |
 | 12-14 00:45:49 | throttle 0.7 → 0.8 | `rig.toml.t070-backup` | crank at 5.3 s per turn |
 | 12-14 17:50:41 | air 420 ± 50 → 420 ± 40 | `rig.toml.near50-backup` | dark level nearing 470 |
+| 12-15 23:28:41 | end-of-run DI test: `period_s` 900 → 60, `start_delay_s` 30 → 5, `data_dir` → `algae-run-2-end` | `rig.toml.run2-final` (the run's config) | 1-minute bursts for the DI clear |
+| 12-16 12:58:41 | air 420 ± 40 → 465 ± 40 | `rig.toml.di-dirty` | cleaning raised the air level to the band edge |
+| 12-16 13:37:32 | throttle 0.8 → 1.0 | `rig.toml.t080-di` | the spent syringe stalled at 0.8 |
+| 12-16 14:27:01 | throttle 1.0 → 0.8 | – | back to the run's throttle for the culture reading |
+| 12-16 19:05:10 | `data_dir` → `algae-run-2-bench` | – | separate folder for the dilution series |
+| 12-16 23:58:27 | throttle 0.8 → 0.95 | – | finish the series faster |
+
+Tonight's restarts are in `rig-data/algae-run-2-end/events.csv` and `rig-data/algae-run-2-bench/events.csv`;
+the times above are EST and the events are UTC. The syringe was replaced on 12-16 between the 13:37 and
+14:27 restarts; it sits outside the beam, so the optical readings either side are comparable.
 
 The times are restarts, taken from `events.csv`. `cp -p` keeps each backup's time stamp, so a backup's mtime is the time of the
 edit before it: the 0.6 edit was made at 12-08 18:04 and applied at the 12-09 09:58 restart. `rig.toml.setup-backup`
