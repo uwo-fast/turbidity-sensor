@@ -842,3 +842,56 @@ air band can't bias it. Both DI phases are lamp-on, hours apart, same assembly a
   gives 1395 `ok` and 1 `no_motion`. Both are right: `pick_samples.py` does not model `aborted`, which is a link-loss
   condition rather than a picking outcome, so those three re-pick as `ok`. Use the live verdicts for what the rig did and
   the re-pick for levels; exclude the aborted bursts either way.
+
+## Bench dilution series through the cleaned line, 12-16/17
+
+Seven dilutions of the harvested culture in quarter-strength BG-11, 200 mL each, measured through
+the cleaned line on the reassembled optical path. Readings in `bench-dilution-2026-12-16.csv`;
+raw logs in `rig-data/algae-run-2-bench/`. Quarter-strength BG-11 was used so the cells kept ionic
+support while stretching the remaining medium; the diluent is the same for every level and for the
+blank, which is what the measurement needs.
+
+- **Clear reference: 868.23**, from a 25-minute blank, 35 settled bursts, sd 0.13, standard error
+  0.02 counts. The opening blank of the session read 863.6; the line was still equilibrating after
+  the reassembly, and the closing blank (868.1) agrees with the long one. Use 868.23.
+- **Levels, lamp on, with the lamp-off value from a deliberate flip at every level:**
+
+  | Level | Cary OD750 | Sensor, lamp on | Sensor, lamp off | Step |
+  | --- | ---: | ---: | ---: | ---: |
+  | blank | – | 868.23 | 861.7 | +2.2 |
+  | B | 0.169 | 861.0 | 858.0 | +3.1 |
+  | 1 | 0.318 | 851.4 | 846.8 | +4.6 |
+  | A | 0.552 | 843.1 | 837.3 | +5.8 |
+  | 2 | 0.869 | 817.3 | 809.3 | +8.0 |
+  | 3 | 1.746 | 716.9 | 703.1 | +13.8 |
+  | 4 | 2.311 | 638.2 | 629.6 | +8.6 |
+  | 5 | 3.048 | 566.9 | 556.9 | +11.6 |
+
+- **The response is a power law, not a line:** OD = 5.75 A^0.715 with A = −ln(level/868.23),
+  R² 0.990 in log space. A straight line leaves a 56 % residual at the dilute end. **Column-run-1
+  fitted the same form independently on a different case and tube, OD = 3.99 A^0.63.** Column-run-2's
+  linear fit is the odd one out; it held over its range because the fouling drift grew with the
+  culture and masked the curvature.
+- **Residuals:** +11 %, +9 %, −16 %, −11 %, +1 %, +7 %, +3 % from dilute to dense. Above OD 1.7 the
+  fit is within a few per cent. Below OD 1 it scatters.
+- **Why the dilute end scatters — a resolution floor, not a calibration error.** The signal below
+  the blank is 7.2 counts at B, 16.8 at level 1, 25.1 at A, against burst-to-burst scatter of about
+  1 count. B's 11 % is about one count, so it is inside the noise; level 1 is marginal. **A is the
+  one genuine outlier**: making it fit needs 5.5 counts, five times the scatter, and nothing
+  explains it. The engineering statement is that the useful floor of this head in this geometry is
+  about OD 0.3, set by counts of signal.
+- **Ruled out as causes of the scatter:** the Cary's linearity (further dilution of the existing
+  cuvettes halved the readings cleanly); the undiluted-versus-diluted bias (applying the 7.5 %
+  correction moves RMS only 9.6 % → 7.8 %); and a time-bracketed clear reference (worse, 10.6 %).
+- **Dilution accuracy does not enter the calibration.** The beakers were poured, not pipetted, and
+  the implied stock OD falls from 3.38 at the most dilute to 3.05 neat. Each level's own Cary read
+  is its reference, so pour accuracy is irrelevant; the trend is recorded only because it is real.
+- **Supply response, five signal levels, constant fouling in one session:** the step per mV grows
+  with density, from 0.015 counts/mV at the blank to about 0.09 at mid density. That is the curve
+  needed for a row-level normalisation to a fixed bus voltage, and it is why a single multiplier
+  does not work.
+- **Limitations.** One session, one assembly, no replicate at any level. The series calibrates the
+  reassembled path, not the one that produced the run's 1396 bursts, so it cannot validate the run's
+  own calibration until the reassembly repeatability test is done. The syringe was spent by the end
+  and the sampler is out of service pending replacements.
+
