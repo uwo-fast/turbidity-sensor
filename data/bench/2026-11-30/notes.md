@@ -816,8 +816,16 @@ air band can't bias it. Both DI phases are lamp-on, hours apart, same assembly a
   touching the column, steps at every switch (+5.1 to +7.3 counts for +128 to +141 mV). Its sample never changed and its
   case is light-tight, so the step cannot be optical. See `../2026-11-05/notes.md`.
 - **History, for the write-up:** the step was first seen in run 1 and attributed to light passing through the grey
-  printed case. The sampler was reprinted in black for run 2 to block it, and the step persisted; that refuted the
-  optical hypothesis before run 2 began. The supply coupling was identified partway through run 2, and the shared block
+  printed case. The sampler was reprinted in black for run 2 to block it, and the step persisted. The evidence is in the
+  pre-inoculation `medium` setup run, with the black case and the tube full of BG-11:
+
+  ```
+  11-30 22:07:38 EST   vcc 4712 -> 4834 (+122 mV)   a2 824.25 -> 831.19 (+6.94)
+  ```
+
+  That is +0.84 %, the same size and sign as every later step, and it cannot be the inoculum, which drives the reading
+  down. It is the only supply step above 100 mV in any of the four setup files, so it was a single switch rather than a
+  repeated test. So the optical hypothesis was refuted before run 2 began. The supply coupling was identified partway through run 2, and the shared block
   was deliberately left in place for consistency within the run.
 - **Why it is worth characterising rather than hiding:** shared supplies are common in low-cost builds, and the rig logs
   `vcc_mv` beside every reading, so the coupling is detectable after the fact in anyone's data. Best practice is a
