@@ -926,9 +926,10 @@ closes as the culture ages. Median ratio of the run's A to the A the bench curve
   the gap is the culture, not the line or the reassembled path: the bench cells were harvested in
   stationary phase, and the run approaches the bench curve as it reaches that phase. Consistent with
   Griffiths 2011 on pigment content changing through the growth cycle (already cited in paper 102).
-- **The direction is robust, the size is not.** It is a third under one clear convention and a seventh
-  under the other, because the early draws have small A and are hypersensitive to the clear. That is the
-  clear-reference question above, not a separate confound.
+- **The direction is robust, the size is not, and the size grows with the clear.** The fall from
+  exponential to plateau is 34 % with the lamp-matched clear (864/853.8) and 14 % with the fixed DI clear
+  (843.4). The early draws have small A and are hypersensitive to the clear, so a higher clear inflates
+  them most. That is the clear-reference question above, not a separate confound.
 - **Convention for the write-up:** use the measured DI clear, 843.4 from 41 bursts, rather than 864, which
   is one BG-11 burst plus an assumed lamp step. State it, and show the sensitivity.
 - **What would measure the phase's share directly:** a short dilution series from a growing culture on the
