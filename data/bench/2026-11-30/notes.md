@@ -911,3 +911,40 @@ blank, which is what the measurement needs.
   own calibration until the reassembly repeatability test is done. The syringe was spent by the end
   and the sampler is out of service pending replacements.
 
+## Growth phase affects the response (12-17)
+
+The bench curve, OD = 5.751 A^0.715, applied unchanged to the run's draws reads high, and the gap
+closes as the culture ages. Median ratio of the run's A to the A the bench curve wants at the same OD:
+
+| Window | Draws | Clear 864/853.8 | Clear 843.4 |
+| --- | ---: | ---: | ---: |
+| to 12-06, exponential | 10 | 2.14 | 1.59 |
+| 12-06 to 12-12 | 9 | 1.58 | 1.49 |
+| 12-12 on, plateau | 6 | 1.42 | 1.36 |
+
+- **The decline runs against fouling**, which grew through the run and would push the ratio up. So part of
+  the gap is the culture, not the line or the reassembled path: the bench cells were harvested in
+  stationary phase, and the run approaches the bench curve as it reaches that phase. Consistent with
+  Griffiths 2011 on pigment content changing through the growth cycle (already cited in paper 102).
+- **The direction is robust, the size is not.** It is a third under one clear convention and a seventh
+  under the other, because the early draws have small A and are hypersensitive to the clear. That is the
+  clear-reference question above, not a separate confound.
+- **Convention for the write-up:** use the measured DI clear, 843.4 from 41 bursts, rather than 864, which
+  is one BG-11 burst plus an assumed lamp step. State it, and show the sensitivity.
+- **What would measure the phase's share directly:** a short dilution series from a growing culture on the
+  same assembly. Not done, and out of scope for this revision; future work.
+
+## Scope of this revision (12-17)
+
+The run and its characterisation are closed after the reassembly repeatability test. Remaining items are
+future work or reviewer questions, each with a concrete answer or a named experiment:
+
+| Open | What would settle it |
+| --- | --- |
+| Bench-to-run transfer | Reassembly repeatability test: DI clear across 3-4 refits |
+| Growth-phase share of the gap | Dilution series from a growing culture, same assembly |
+| Clear reference at low OD | A long blank at the start of a run, as taken on 12-16 |
+| Rail coupling | A separate supply for the lamp; the rig logs `vcc_mv` either way |
+| Low-OD resolution, floor about OD 0.3 | A longer path or a brighter source; a design change, not a calibration |
+| Fouling | Cleaning interval; the air channel flags it in-run |
+
