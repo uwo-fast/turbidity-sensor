@@ -1,0 +1,10 @@
+time_utc,event,detail
+2026-12-17T00:05:10.319+00:00,start,"throttle 0.8, period 60 s"
+2026-12-17T00:05:11.891+00:00,linked,"timestamp_ms,vcc_mv,adc_counts_a0,adc_counts_a1,adc_counts_a2,adc_counts_a3"
+2026-12-17T02:54:41.963+00:00,stop,phase idle
+2026-12-17T03:02:57.177+00:00,start,"throttle 0.8, period 60 s"
+2026-12-17T03:02:58.751+00:00,linked,"timestamp_ms,vcc_mv,adc_counts_a0,adc_counts_a1,adc_counts_a2,adc_counts_a3"
+2026-12-17T04:58:26.887+00:00,stop,phase idle
+2026-12-17T04:58:27.913+00:00,start,"throttle 0.95, period 60 s"
+2026-12-17T04:58:29.486+00:00,linked,"timestamp_ms,vcc_mv,adc_counts_a0,adc_counts_a1,adc_counts_a2,adc_counts_a3"
+2026-12-17T05:09:02.638+00:00,stop,phase idle
