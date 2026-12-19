@@ -1,5 +1,5 @@
 sample,dilution_sample_to_di,dilution_step,r1,r2,r3,drawn_local,od750,notes
-U3,undiluted,0,0.0338,0.0342,0.0337,2026-11-30 22:30,0.0339,"Excluded (12-07): a different read, not the start sample. Start is OD 0.31, drawn 22:35 (notes.md)"
+U3,undiluted,0,0.0338,0.0342,0.0337,2026-11-30 22:30,0.0339,"Excluded 12-07: a different read, not the start sample. Start is OD 0.31, drawn 22:35 (notes.md)"
 U3,undiluted,0,0.2809,0.2802,0.2808,2026-12-01 08:42,0.2806,
 U3,undiluted,0,0.3858,0.3852,0.3883,2026-12-01 22:46,0.3864,"Same sample as the 1:1 row; undiluted reads 7.5 % lower"
 U3,1:1,1,0.2099,0.2086,0.2079,2026-12-01 22:46,0.4176,
