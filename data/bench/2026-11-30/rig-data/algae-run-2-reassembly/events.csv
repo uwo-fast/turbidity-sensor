@@ -1,0 +1,16 @@
+time_utc,event,detail
+2026-12-19T03:21:01.748+00:00,start,"throttle 0.95, period 60 s"
+2026-12-19T03:21:03.320+00:00,linked,"timestamp_ms,vcc_mv,adc_counts_a0,adc_counts_a1,adc_counts_a2,adc_counts_a3"
+2026-12-19T03:26:41.926+00:00,stop,phase idle
+2026-12-19T03:34:34.552+00:00,start,"throttle 0.95, period 60 s"
+2026-12-19T03:34:36.126+00:00,linked,"timestamp_ms,vcc_mv,adc_counts_a0,adc_counts_a1,adc_counts_a2,adc_counts_a3"
+2026-12-19T03:40:06.403+00:00,stop,phase idle
+2026-12-19T03:45:21.964+00:00,start,"throttle 0.95, period 60 s"
+2026-12-19T03:45:23.538+00:00,linked,"timestamp_ms,vcc_mv,adc_counts_a0,adc_counts_a1,adc_counts_a2,adc_counts_a3"
+2026-12-19T03:50:52.702+00:00,stop,phase idle
+2026-12-19T03:55:15.318+00:00,start,"throttle 0.95, period 60 s"
+2026-12-19T03:55:16.893+00:00,linked,"timestamp_ms,vcc_mv,adc_counts_a0,adc_counts_a1,adc_counts_a2,adc_counts_a3"
+2026-12-19T04:00:56.956+00:00,stop,phase idle
+2026-12-19T04:30:45.873+00:00,start,"throttle 0.95, period 60 s"
+2026-12-19T04:30:47.448+00:00,linked,"timestamp_ms,vcc_mv,adc_counts_a0,adc_counts_a1,adc_counts_a2,adc_counts_a3"
+2026-12-19T04:36:21.905+00:00,stop,phase idle

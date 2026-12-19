@@ -208,10 +208,28 @@ Logger data in `~/rig-data/algae-run-1/` on the Pi, 2-minute cycles while inocul
   read. The 10-29 `c0250` re-read did the same (0.950 undiluted, 1.06 diluted 1:1), so the Cary reads low from about 0.7, well
   below the 0.97 where it clearly saturates. Use the diluted value: 0.787, ×1.8 from 0.436 in about 12.5 h, a doubling time of
   about 15 h. Dilute samples to read about 0.5 or below from here; Saturday's undiluted 0.560 may be slightly low.
-- **Lamp switch times, 11-08/09:** off at 00:00, on at 09:30 (meant 08:00). Neither head steps at the switch second in the 1 Hz
-  rows between bursts (A1 about 880.5–881.6 across both), so no direct leak of lamp light is seen. But A2's picked culture
-  level moved at the first burst after each switch: about 793 before 00:00 to about 785 at 00:13, rising slowly to about 795 by
-  09:28; about 795 before 09:30 to about 807 at 09:43, then 806 and 804. Cause not known.
+- **Lamp switch times, 11-08/09:** off at 00:00, on at 09:30 (meant 08:00). A2's picked culture level moved at the first
+  burst after each switch: about 793 before 00:00 to about 785 at 00:13, rising slowly to about 795 by 09:28; about 795
+  before 09:30 to about 807 at 09:43, then 806 and 804.
+- **Cause of the lamp step: the shared supply. Settled 2026-12-16; this entry previously said "neither head steps at the
+  switch second ... so no direct leak of lamp light is seen" and left the cause unknown. That observation was simply wrong:
+  the step is plain within the switch second — `11-11 08:26:32 vcc 4673 A1 874.88 A2 439.00` then `08:26:33 vcc 4813
+  A1 880.00 A2 447.81`. Both heads jump in the same second the rail moves.** Taking medians of the 1 Hz idle rows over 2 minutes either side of each switch, A1
+  — the control head in DI, in its own sealed case, on the same Nano and supply, never touching the column — steps every
+  time:
+
+  | Switch | Bus | A1 (DI, untouched) | A2 (sampler) |
+  | --- | ---: | ---: | ---: |
+  | 11-11 08:26 | +141 mV | +5.13 | +8.94 |
+  | 11-12 08:26 | +141 mV | +5.13 | +12.06 |
+  | 11-14 08:27 | +134 mV | +5.75 | +9.15 |
+  | 11-15 08:27 | +131 mV | +6.63 | +13.22 |
+  | 11-16 08:27 | +128 mV | +7.25 | +8.53 |
+
+  A1's sample never changed so the step cannot be anything about the column, and its case is light-tight, so it cannot be optical. The lamp shares the USB supply
+  with the Pi and Nano, the rail moves about 100–164 mV at each switch, and both heads follow it within the second, in both directions, at 0.03–0.06 counts/mV for A1. The step is electrical. Over the run there are 96 rail steps above 100 mV, but most are one-second transients to which A1 barely responds; the sustained steps, the daily lamp switches, are the consistent set.
+  Note the sensitivity differs by head and signal level (A1 about 0.6 %, A2 about 1.2 % for the same rail change), so a
+  single multiplier does not normalise it.
 - **OD750, 11-09 10:20:** diluted 1:1, 0.4043 and 0.4004 (×2: 0.809, 0.801); diluted 1:2, 0.2819 and 0.2725 (×3: 0.846, 0.818).
   The 1:2 reads come out about 3 % above the 1:1, so the Cary already reads slightly low near 0.40: dilute to about 0.2–0.3.
   About 0.80–0.83, up 2–6 % from 0.787 at 23:30, while A2 read about 804 at 10:13 against about 793 then: on this night the
@@ -219,7 +237,7 @@ Logger data in `~/rig-data/algae-run-1/` on the Pi, 2-minute cycles while inocul
 - **Power blip, 11-09 about 12:00:** the Pi rebooted and the logger and page restarted by themselves (enabled at boot), with
   about 2 min of data missing, from after the 11:58 burst to 12:00:48. Bursts resumed at 12:04, every one `ok`. 17 rows written
   before the clock synced carry `clock_synced` 0. One 2 s loss of the Nano at 12:05, relinked by itself (and one on 11-08 at
-  15:01). The lamp, on its own supply and a manual timer, went off with the blip and stayed off until switched back on at 14:10.
+  15:01). The lamp, on a manual timer, went off with the blip and stayed off until switched back on at 14:10. (*Corrected 12-16:* this entry said the lamp was "on its own supply". Confirmed: it shared the USB block with the Pi and Nano in run 1, as in run 2.)
 - **Air lost with the blip, 11-09:** the building air supply also stopped at about 12:00 and did not come back. Electric air pumps
   were set up to give about 1 vvm again; the time air resumed is not recorded, and the data suggests about 16:45. With no
   air, 12:04–16:34, A2's picks stayed smooth (std 2–4). From 16:49 to about 18:19 they turned spiky (772–787, std 4–8) and most

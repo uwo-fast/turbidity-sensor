@@ -1,0 +1,4 @@
+time_utc,event,detail
+2026-12-01T03:06:08.282+00:00,start,"throttle 0.5, period 60 s"
+2026-12-01T03:06:09.854+00:00,linked,"timestamp_ms,vcc_mv,adc_counts_a0,adc_counts_a1,adc_counts_a2,adc_counts_a3"
+2026-12-01T03:11:12.879+00:00,stop,phase idle
