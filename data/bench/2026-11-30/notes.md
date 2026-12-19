@@ -949,3 +949,27 @@ future work or reviewer questions, each with a concrete answer or a named experi
 | Low-OD resolution, floor about OD 0.3 | A longer path or a brighter source; a design change, not a calibration |
 | Fouling | Cleaning interval; the air channel flags it in-run |
 
+## Planned: syringe plunger force, fresh against used (12-18)
+
+To be done after the reassembly test, once the column syringe comes off.
+
+- **Method:** press the plunger against a scale and record both the breakaway force and the steady force
+  through the stroke. Breakaway is what causes the stalls. Rinse every barrel with DI first, including the
+  fresh one, so stiction on a dry barrel does not flatter the used one.
+- **Conditions:** fresh from the same package, used, and rinsed-used. The third is nearly free and answers
+  whether rinsing restores the force fully or only part way.
+- **Also measure what the actuator can deliver** through the crank, not only what each syringe demands. The
+  used-against-fresh ratio characterises the consumable; force against the drive's capability gives the
+  design margin.
+- **Samples available:** column-run-2's syringe (1396 strokes at 900 s, 15 days in culture, replaced on
+  12-16 when it stalled at throttle 1.0), a fresh one from the same package, and reactor-run-1's: about 3380 strokes, 13.7 days in *C. vulgaris* at OD 0.31 to 2.76, rinsed once on
+  12-15 which found the same ring of build-up and restored motion, stalled again on 12-18. Its duty ran at
+  120-300 s against a specced 900 s, so stroke count and contact time are confounded in that sample.
+- **Force already bracketed without a gauge, reactor-run-1:** a fresh syringe ran at 0.50 duty for six days;
+  the used one failed at 0.50, 0.60 and 0.70 but moves by hand. The demand grew past what an N20 at 30 rpm
+  and 12 V delivers at 0.70 duty, and stayed below hand force.
+- **Three stalls, two mechanisms.** Column-run-1's two stalls were the crank camming off the motor shaft, and
+  reactor-run-1 had two motor failures, one shorting and smoking at 12 V. This stall is different: the motor
+  is commanded correctly and hand force moves the syringe, so nothing is seized; the drive is out-matched by
+  a stiffening load. Keep the two mechanisms distinct in the write-up.
+
