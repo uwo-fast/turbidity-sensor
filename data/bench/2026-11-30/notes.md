@@ -989,7 +989,8 @@ To be done after the reassembly test, once the column syringe comes off.
 
 Five complete rebuilds of the fluid and optical chain, the same blank liquid throughout, nothing cleaned
 between rounds. The rig was stopped for each rebuild and restarted for five or six bursts. Data in
-`rig-data/algae-run-2-reassembly/`; rounds split on the `start` and `stop` events.
+`rig-data/algae-run-2-reassembly/`; rounds split on the `start` and `stop` events. Regenerate with
+`figures/reassembly.py`.
 
 | Round | Bursts used | Clear | Within-round sd | Air | `vcc_mv` |
 | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -1000,7 +1001,7 @@ between rounds. The rig was stopped for each rebuild and restarted for five or s
 | 5 | 5 | 855.88 | 0.83 | 470.5 | 4876 |
 
 - **Spread across rebuilds: sd 4.91 counts, 0.57 % of the clear; range 13.2 counts, 1.54 %.**
-- **It is the rebuild, not noise.** Within a round the sensor repeats to 0.59 counts, so the scatter between
+- **It is the rebuild, not noise.** Within a round the sensor repeats to 0.65 counts, so the scatter between
   rounds is about 8 times the measurement noise.
 - **Robust to how bursts are selected:** 0.54 % keeping every `ok` burst, 0.57 % rejecting those with a
   plateau sd above 8, 0.57 % above 3. The noisy bursts sit at the same level as the clean ones in their
