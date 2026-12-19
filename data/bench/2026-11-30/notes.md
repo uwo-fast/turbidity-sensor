@@ -1070,7 +1070,7 @@ Kimwipes and gloved fingers — no soap, solvent or detergent.
 | Unit | Exposure | Static, g | Dynamic, g | Against new |
 | --- | --- | ---: | ---: | ---: |
 | New, two units | – | 138 ± 11 | 92–119 | 1.0 |
-| Column-run-1, as used | 856 bursts, about 4100 crank turns, 8.3 days | 382 ± 13 | 338–358 | **2.8 ×** |
+| Column-run-1, as used | 856 bursts, about 3700-4200 crank turns, 8.3 days | 382 ± 13 | 338–358 | **2.8 ×** |
 | Column-run-1, cleaned | | 258 ± 16 | 245–259 | 1.9 × |
 | Bench refit, as used | about 2 days of bench work | 366 ± 20 | 262–300 | 2.7 × |
 | Bench refit, cleaned | | 296 ± 10 | 203–231 | 2.1 × |
@@ -1081,9 +1081,13 @@ Kimwipes and gloved fingers — no soap, solvent or detergent.
   the crank turns of column-run-1 and 1.8 times the days, and measures 4 times the force. Suggestive only:
   the two differ in more than use — column-run-1's was never rinsed, column-run-2's had a soapy wash part
   way through and ran in a different culture for longer.
-  *A burst is not a stroke.* Each 18.5 s burst is about 4.3 crank turns at the periods these runs ran
-  (`figures/crank_period.py`), so the turn counts are about 6600 and 4100 against 1396 and 856 bursts. The
-  ratio survives because turns per burst were similar, 4.3 against 4.6.
+  *A burst is not a stroke.* Each 18.5 s burst averages 4.7 crank turns in column-run-2 and 4.9 in
+  column-run-1, counted from the air-to-liquid crossings (`figures/crank_period.py`). So the turn counts
+  are about **6600** against 1396 bursts, and **3700 to 4200** against 856 — the range depending on whether
+  the partial moves after the 11-15 stall are counted, since the crank was camming off the shaft by then.
+  The 1.6 × ratio survives because turns per burst were close between the runs. Note that
+  `crank_period.py`'s bands are set for column-run-2, whose air sits near 420; column-run-1's air is near
+  471, so its turn counts need the bands widened.
 - **Cleaning recovers less as exposure grows.** A wipe-down gives back 32 % on column-run-1 and 19 % on the
   bench refit, but only 9 % on column-run-2, which stays above 10 × new. Read with the same caution: the
   column-run-2 "as used" state already includes the soapy wash of 12-16, so its 9 % is a second cleaning,
