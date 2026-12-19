@@ -1031,7 +1031,19 @@ between rounds. The rig was stopped for each rebuild and restarted for five or s
    removes the rebuild term entirely, and the rig measures its own clear. This is the mitigation the paper
    should give.
 
-**Caveat:** one operator, one session, one assembly, five rebuilds. The syringe degraded during the test —
-rounds 4 and 5 produced the rejected bursts — so the within-round noise grew, though the between-round
-spread did not depend on it.
+### Caveats
+
+- **One operator, one session, one assembly, five rebuilds.** The syringe degraded during the test — rounds
+  4 and 5 produced the rejected bursts — so the within-round noise grew, though the between-round spread
+  did not depend on it.
+- **Five rebuilds give a loose sd.** The 95 % interval on 4.91 counts is 2.9–14.1 counts (chi-square, 4 df).
+  So "a few per cent above about OD 1" holds at one sd; at the worst pair actually seen, the 13.2-count
+  range, the cost is about ±12 % at OD 1.0, ±5 % at OD 2.0 and ±3 % at OD 3.0, which puts that line nearer
+  OD 2. Re-blanking removes the term either way, and conclusion 2 holds at the worst case too: 5–13 % at
+  OD 1–2 against a bench-to-run gap of 20–40 %.
+- **The OD costs are computed with the bench curve** (5.751 A^0.715). A run's own fit has a lower exponent,
+  which moves the percentages slightly without changing the conclusion.
+- **Checked independently:** re-picking the raw stream with the old
+  466 ± 60 config gives the same verdicts and levels within 0.07 counts, so the result does not depend on
+  the picking band.
 
