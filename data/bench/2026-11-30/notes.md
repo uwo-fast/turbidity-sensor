@@ -942,7 +942,7 @@ future work or reviewer questions, each with a concrete answer or a named experi
 
 | Open | What would settle it |
 | --- | --- |
-| Bench-to-run transfer | Reassembly repeatability test: DI clear across 3-4 refits |
+| Bench-to-run transfer | **Answered 12-19:** rebuild scatter is 0.57 % of the clear, 1-5 % of OD above OD 1, so it is not the main term; see below |
 | Growth-phase share of the gap | Dilution series from a growing culture, same assembly |
 | Clear reference at low OD | A long blank at the start of a run, as taken on 12-16 |
 | Rail coupling | A separate supply for the lamp; the rig logs `vcc_mv` either way |
@@ -984,4 +984,53 @@ To be done after the reassembly test, once the column syringe comes off.
   reactor-run-1 had two motor failures, one shorting and smoking at 12 V. This stall is different: the motor
   is commanded correctly and hand force moves the syringe, so nothing is seized; the drive is out-matched by
   a stiffening load. Keep the two mechanisms distinct in the write-up.
+
+## Reassembly repeatability, 12-18/19
+
+Five complete rebuilds of the fluid and optical chain, the same blank liquid throughout, nothing cleaned
+between rounds. The rig was stopped for each rebuild and restarted for five or six bursts. Data in
+`rig-data/algae-run-2-reassembly/`; rounds split on the `start` and `stop` events.
+
+| Round | Bursts used | Clear | Within-round sd | Air | `vcc_mv` |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 5 | 865.00 | 0.30 | 466.2 | 4855 |
+| 2 | 3 | 851.81 | 0.47 | 458.3 | 4876 |
+| 3 | 5 | 858.56 | 0.56 | 459.8 | 4876 |
+| 4 | 3 | 855.50 | 1.07 | 466.2 | 4876 |
+| 5 | 5 | 855.88 | 0.83 | 470.5 | 4876 |
+
+- **Spread across rebuilds: sd 4.91 counts, 0.57 % of the clear; range 13.2 counts, 1.54 %.**
+- **It is the rebuild, not noise.** Within a round the sensor repeats to 0.59 counts, so the scatter between
+  rounds is about 8 times the measurement noise.
+- **Robust to how bursts are selected:** 0.54 % keeping every `ok` burst, 0.57 % rejecting those with a
+  plateau sd above 8, 0.57 % above 3. The noisy bursts sit at the same level as the clean ones in their
+  round.
+- **Not a supply artefact.** Round 1 ran at 4855 mV against 4876 for the rest; 21 mV less would make it read
+  about 0.8 counts *lower*, and it is the highest of the five.
+- **Air moves with it** (466, 458, 460, 466, 471), so the whole optical path shifts, as a geometry change
+  should.
+- **What a rebuild costs if the clear is not remeasured:**
+
+  | OD | Error from one sd of rebuild |
+  | ---: | ---: |
+  | 0.3 | ±24 % |
+  | 1.0 | ±4.7 % |
+  | 2.0 | ±1.8 % |
+  | 3.0 | ±1.0 % |
+
+### What this settles
+
+1. **A calibration survives cleaning above about OD 1**, at a few per cent, with the rebuild term stated
+   rather than assumed. That is the scope of the calibrate-once claim.
+2. **Rebuilding does not explain the bench-to-run gap.** It contributes 1–5 % at the ODs in question while
+   the gap is 20–40 %, so the growth-phase effect above is the dominant term.
+3. **It compounds the low-OD floor.** Below about OD 0.5 a rebuild alone can swamp the measurement, on top
+   of the resolution floor of about OD 0.3.
+4. **Procedure: re-blank after cleaning, do not recalibrate.** A two-minute blank through the rebuilt line
+   removes the rebuild term entirely, and the rig measures its own clear. This is the mitigation the paper
+   should give.
+
+**Caveat:** one operator, one session, one assembly, five rebuilds. The syringe degraded during the test —
+rounds 4 and 5 produced the rejected bursts — so the within-round noise grew, though the between-round
+spread did not depend on it.
 
