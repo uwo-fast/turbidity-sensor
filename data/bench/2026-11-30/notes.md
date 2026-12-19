@@ -1054,3 +1054,41 @@ freshly cleaned line, which is inside the 13.2-count rebuild range. The rig was 
   466 ± 60 config gives the same verdicts and levels within 0.07 counts, so the result does not depend on
   the picking band.
 
+## Syringe plunger force, 12-19
+
+Measured by hand: the syringe pressed plunger-down onto a Sartorius scale with progressively more force
+until it began to move, then held at that speed for the full stroke. Static is the breakaway reading,
+dynamic the range held through the stroke. Five replicates per unit. Readings in
+`syringe-forces-2026-12-19.csv`.
+
+Recorded by hand, so these are approximate magnitudes for comparing new against worn against fouled, not
+calibrated forces. New syringes were drawn and flushed with DI. Used ones were tested straight after use or
+kept in sealed bags to hold their state. Rows marked cleaned were drawn and flushed with DI and wiped with
+Kimwipes and gloved fingers — no soap, solvent or detergent.
+
+| Unit | Exposure | Static, g | Dynamic, g | Against new |
+| --- | --- | ---: | ---: | ---: |
+| New, two units | – | 138 ± 11 | 92–119 | 1.0 |
+| Column-run-1, as used | 856 strokes, 8.3 days | 382 ± 13 | 338–358 | **2.8 ×** |
+| Column-run-1, cleaned | | 258 ± 16 | 245–259 | 1.9 × |
+| Bench refit, as used | about 2 days of bench work | 366 ± 20 | 262–300 | 2.7 × |
+| Bench refit, cleaned | | 296 ± 10 | 203–231 | 2.1 × |
+| Column-run-2, as used | 1396 strokes, 15 days | **1575 ± 109** | 990–1120 | **11.4 ×** |
+| Column-run-2, cleaned | | 1432 ± 71 | 960–1080 | 10.4 × |
+
+- **Wear is not proportional to use.** 1.6 times the strokes of column-run-1, and 1.8 times the days, gives
+  4 times the force. The barrel degrades at an accelerating rate rather than linearly.
+- **Cleaning stops working.** A wipe-down recovers 32 % on column-run-1 and 19 % on the bench refit, but only
+  9 % on column-run-2, which stays above 10 × new. The build-up becomes irreversible with exposure, which is
+  why the 12-16 wash did not keep that syringe running and why reactor-run-1's rinse bought only three days.
+- **It brackets the drive.** The bench refit at 366 g ran at throttle 0.8–0.95 for days; column-run-2's at
+  1575 g stalled at 0.8 and again at 1.0. So the actuator delivers somewhere between those two, and the
+  design margin on a new syringe at 138 g is comfortable while a 15-day-old one is past the limit.
+- **Corrections:** two readings were transcription errors and are corrected in the CSV with a note on each —
+  column-run-2 replicate 3 dynamic upper from 110 to 1100, and column-run-1 replicate 5 from 250 to 350.
+  Every other triple obeys static > dynamic upper > dynamic lower. One marginal value is left as recorded:
+  column-run-1 cleaned replicate 3 has static 235 against a dynamic lower of 240, within the hand method's
+  resolution.
+- **Not measured:** what the actuator can actually deliver through the crank, which would turn the bracket
+  above into a design margin in the same units. Grams on a scale are not the axial force the crank applies.
+
