@@ -987,8 +987,11 @@ To be done after the reassembly test, once the column syringe comes off.
 
 ## Reassembly repeatability, 12-18/19
 
-Five complete rebuilds of the fluid and optical chain, the same blank liquid throughout, nothing cleaned
-between rounds. The rig was stopped for each rebuild and restarted for five or six bursts. Data in
+Five complete rebuilds of the fluid and optical chain, **plain DI water** in the beaker throughout, nothing
+cleaned between rounds. The absolute level is therefore not comparable with the bench series' blank, which
+was quarter-strength BG-11 at 868.23; what this test measures is the spread across rebuilds of one liquid.
+For reference the mean here, 857.4, sits about 9 counts below the 12-16 DI clear of 866.6 through the
+freshly cleaned line, which is inside the 13.2-count rebuild range. The rig was stopped for each rebuild and restarted for five or six bursts. Data in
 `rig-data/algae-run-2-reassembly/`; rounds split on the `start` and `stop` events. Regenerate with
 `figures/reassembly.py`.
 
