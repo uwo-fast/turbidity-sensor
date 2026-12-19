@@ -1011,8 +1011,12 @@ freshly cleaned line, which is inside the 13.2-count rebuild range. The rig was 
   round.
 - **Not a supply artefact.** Round 1 ran at 4855 mV against 4876 for the rest; 21 mV less would make it read
   about 0.8 counts *lower*, and it is the highest of the five.
-- **Air moves with it** (466, 458, 460, 466, 471), so the whole optical path shifts, as a geometry change
-  should.
+- **Air varies too, but not in step** (466.2, 458.3, 459.8, 466.3, 470.5): a 12.2-count spread against the
+  clear's 13.2, but the correlation between the round medians is only 0.30. *Corrected 12-19; an earlier
+  version of this entry read the air as moving with the clear and took that as evidence the whole path
+  shifts. It is not evidence either way.* Air is far noisier than the clear — within a round its sd is
+  3.5 counts against 0.65 for the clear, so the standard error on a five-burst air median is about 1.6 —
+  and with five rounds that neither supports nor rules out a common geometry term.
 - **What a rebuild costs if the clear is not remeasured:**
 
   | OD | Error from one sd of rebuild |
