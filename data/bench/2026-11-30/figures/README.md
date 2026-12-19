@@ -13,7 +13,7 @@ python3 reassembly.py      # spread in the clear across five rebuilds
 
 | Script | What it produces |
 | --- | --- |
-| `repick.py` | Re-picks all 1396 bursts with `rig/pi/pick_samples.py` and the `rig.toml` the run ended on. `aborted` is a link-loss condition the picker does not model, so those three bursts come back `ok`; take verdicts from `summary.csv` and levels from the picks. |
+| `repick.py` | Re-picks all 1396 bursts with `rig/pi/pick_samples.py` and `pick-analysis.toml`, air 420 ± 50. Not the as-run `rig.toml`: that ends at ± 40, narrowed on 12-14 to keep the live picks working as the culture darkened, and it takes air as sample early in the run where wet air reached 455–462. `aborted` is a link-loss condition the picker does not model, so those three bursts come back `ok`; take verdicts from `summary.csv` and levels from the picks. |
 | `agreement_plot.py` | Panel a, Cary OD750 against sampler attenuation for both column runs with their fits; panel b, growth over time on a log scale. Prints the run-2 fit. |
 | `crank_period.py` | Median seconds per crank turn per day, the measurement behind the throttle ladder in `../notes.md`. |
 | `reassembly.py` | Spread in the clear across the five rebuilds of the optical chain, with its robustness to the bad-draw threshold and what it costs in OD. |
