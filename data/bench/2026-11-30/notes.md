@@ -947,6 +947,7 @@ future work or reviewer questions, each with a concrete answer or a named experi
 | Clear reference at low OD | A long blank at the start of a run, as taken on 12-16 |
 | Rail coupling | A separate supply for the lamp; the rig logs `vcc_mv` either way |
 | Low-OD resolution, floor about OD 0.3 | A longer path or a brighter source; a design change, not a calibration |
+| Actuator force margin | Measure what the crank delivers in grams, against the 138 g new and 1575 g worn syringes |
 | Fouling | Cleaning interval; the air channel flags it in-run |
 
 ## Planned: syringe plunger force, fresh against used (12-18)
@@ -1089,6 +1090,7 @@ Kimwipes and gloved fingers — no soap, solvent or detergent.
   Every other triple obeys static > dynamic upper > dynamic lower. One marginal value is left as recorded:
   column-run-1 cleaned replicate 3 has static 235 against a dynamic lower of 240, within the hand method's
   resolution.
-- **Not measured:** what the actuator can actually deliver through the crank, which would turn the bracket
-  above into a design margin in the same units. Grams on a scale are not the axial force the crank applies.
+- **Future work:** what the actuator can actually deliver through the crank, in the same units, which would
+  turn the bracket above into a design margin. Grams on a scale are not the axial force the crank applies.
+  Out of scope for this revision.
 
