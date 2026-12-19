@@ -966,7 +966,7 @@ To be done after the reassembly test, once the column syringe comes off.
   | Sample | Strokes | Days in culture | Rinse state |
   | --- | ---: | ---: | --- |
   | Fresh, same package | 0 | 0 | – |
-  | Column-run-1 | about 856 | 8.3 | **Never rinsed.** The whole sampler was kept intact |
+  | Column-run-1 | about 856 | 8.3 | **Never rinsed.** Whole sampler kept intact in a sealed bag; checked 12-18, still wet, not dried out |
   | Column-run-2 | 1396 at 900 s | 15 | Soapy wash on 12-16, then stalled again the same day |
   | Reactor-run-1 | about 3380 | 13.7 | DI rinse on 12-15, ran three more days, unrinsed since |
 
