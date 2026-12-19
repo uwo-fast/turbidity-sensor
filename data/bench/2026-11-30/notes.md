@@ -961,10 +961,22 @@ To be done after the reassembly test, once the column syringe comes off.
 - **Also measure what the actuator can deliver** through the crank, not only what each syringe demands. The
   used-against-fresh ratio characterises the consumable; force against the drive's capability gives the
   design margin.
-- **Samples available:** column-run-2's syringe (1396 strokes at 900 s, 15 days in culture, replaced on
-  12-16 when it stalled at throttle 1.0), a fresh one from the same package, and reactor-run-1's: about 3380 strokes, 13.7 days in *C. vulgaris* at OD 0.31 to 2.76, rinsed once on
-  12-15 which found the same ring of build-up and restored motion, stalled again on 12-18. Its duty ran at
-  120-300 s against a specced 900 s, so stroke count and contact time are confounded in that sample.
+- **Samples available**, which cover stroke count and rinse state between them:
+
+  | Sample | Strokes | Days in culture | Rinse state |
+  | --- | ---: | ---: | --- |
+  | Fresh, same package | 0 | 0 | – |
+  | Column-run-1 | about 856 | 8.3 | **Never rinsed.** The whole sampler was kept intact |
+  | Column-run-2 | 1396 at 900 s | 15 | Soapy wash on 12-16, then stalled again the same day |
+  | Reactor-run-1 | about 3380 | 13.7 | DI rinse on 12-15, ran three more days, unrinsed since |
+
+  Column-run-1's is the clean "used, never rinsed" condition. Column-run-2's cannot serve as that: it was
+  washed on 12-16 for the bench testing, so it is a rinsed sample — and a useful one, because the wash did
+  not restore it enough to keep running. Reactor-run-1's duty ran at 120-300 s against a specced 900 s, so
+  stroke count and contact time are confounded in that sample.
+- **Rinsing looks partial, twice over.** Column-run-2's syringe stalled again the same day it was washed, and
+  reactor-run-1's failed three days after its rinse. The fresh-against-rinsed force comparison puts a number
+  on how much a wash gives back.
 - **Force already bracketed without a gauge, reactor-run-1:** a fresh syringe ran at 0.50 duty for six days;
   the used one failed at 0.50, 0.60 and 0.70 but moves by hand. The demand grew past what an N20 at 30 rpm
   and 12 V delivers at 0.70 duty, and stayed below hand force.
