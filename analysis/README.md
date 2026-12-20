@@ -11,6 +11,7 @@ cd analysis
 .venv/bin/python calibration.py          # accuracy, the October transfer test, the error budget
 .venv/bin/python supply_step.py          # the lamp step against the supply
 .venv/bin/python fouling.py              # the air reading as a fouling correction
+.venv/bin/python extras.py               # one stroke, a stall, the December series, reassembly, syringe force
 ```
 
 | Script | What it produces |
@@ -20,6 +21,21 @@ cd analysis
 | `calibration.py` | Accuracy by OD, the October transfer test, the error budget; `figures/october_transfer` |
 | `supply_step.py` | Test 2; `figures/supply_step` |
 | `fouling.py` | Test 1; `figures/fouling` |
+| `extras.py` | `figures/stroke`, `burst_stall`, `december`, `reassembly`, `syringe` (below) |
+
+## Other figures
+
+- **`stroke`**: one burst of column-run-2 (12-06 02:46), whole and one stroke of it, with the rows the rig's picker
+  keeps (`rig/pi/rig.py`, column-run-2's analysis settings). In one stroke the tube holds air, the draw brings the
+  meniscus past the beam, culture stands in the beam, and the return empties it. The burst was chosen from the four
+  best by a fixed score (`extras.stroke_candidates`: regular stroke periods and rows near the air and culture levels)
+  as the most regular by eye. The air level here is 421, half the clear water's 843.
+- **`burst_stall`**: column-run-1's normal burst at 11-10 09:04 (`ok`) beside the first burst after the stall,
+  11-15 08:34, which swings by less than 100 counts and reads `no_motion`.
+- **`december`**: the 12-16/17 bench series through column-run-2's cleaned line: its power law (OD = 5.75 A^0.71), the
+  residuals (−16 to +11 %), and the step per mV from its eight lamp flips against attenuation.
+- **`reassembly`**: the DI clear reading through five rebuilds of the line (mean 857.4, sd 4.9 counts between rebuilds).
+- **`syringe`**: breakaway and glide force for new, used and wiped syringes, five presses each, on a scale.
 
 ## Rules
 
