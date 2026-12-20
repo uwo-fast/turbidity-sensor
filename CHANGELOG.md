@@ -9,6 +9,11 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- `analysis/`: the sampler paper's figures and numbers from the bench data, with a loader whose
+  numbers are pinned by tests (`analysis/README.md`). Its tests, decided before they ran, are
+  recorded with their outcomes.
+- Column-run-2's start sample (11-30 22:35, OD 0.307) in `data/bench/2026-11-30/cary-od750.csv`,
+  from the run record, where it was until now only in the notes.
 - `nano_sampler` and `nano_sampler_oldbootloader`, PlatformIO environments for the multichannel
   logger at 20 ms (50 Hz), the sampler's rate: `just upload nano_sampler arduino-multichannel`, or
   one click in PlatformIO, with no build flag to set.
