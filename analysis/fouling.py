@@ -67,13 +67,18 @@ def main():
 
     fig, ax = plt.subplots(figsize=(7.2, 3.0))
     t = [(r[0].t - D.RUN2_START).total_seconds() / 86400 for r in rows]
-    for i, color, label, filled in ((2, style.ORANGE, "Fixed clear", True), (3, style.BLUE, "Clear scaled by air", False)):
-        ax.scatter(t, [100 * r[i] for r in rows], s=16, color=color if filled else "none", edgecolor=color,
-                   linewidth=0.9 if not filled else 0.6, label=label, zorder=3)
+    for x, r in zip(t, rows):
+        ax.plot([x, x], [100 * r[2], 100 * r[3]], color=style.GREY, linewidth=0.6, zorder=2)
+    ax.scatter(t, [100 * r[2] for r in rows], s=18, marker=style.RUN_MARKER[2], color=style.ORANGE, zorder=3,
+               label="Fixed clear, 843.4")
+    ax.scatter(t, [100 * r[3] for r in rows], s=22, marker="x", color=style.INK, linewidth=0.9, zorder=3,
+               label="Clear scaled by the air factor")
     ax.axhline(0, color=style.INK2, linewidth=0.6)
-    ax.axvline((FOULING_FROM - D.RUN2_START).total_seconds() / 86400, color=style.INK2, linewidth=0.8, linestyle=(0, (4, 3)))
-    ax.set_xlabel("Days since inoculation, column-run-2")
-    ax.set_ylabel("October curve against Cary (%)")
+    x0 = (FOULING_FROM - D.RUN2_START).total_seconds() / 86400
+    ax.axvline(x0, color=style.INK2, linewidth=0.8, linestyle=(0, (4, 3)))
+    ax.text(x0, ax.get_ylim()[1], " fouling from 12-06", va="top", fontsize=7, color=style.INK2)
+    ax.set_xlabel("Days from inoculation, column-run-2, 11-30 22:07")
+    ax.set_ylabel("October-curve error,\n" + style.ERR_LABEL)
     ax.legend(loc="upper right")
     print("\nfigure:", style.save(fig, "fouling"))
 

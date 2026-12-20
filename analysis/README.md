@@ -25,17 +25,25 @@ cd analysis
 
 ## Other figures
 
+Conventions across the figures: blue circles are column-run-1 and orange squares column-run-2, and those colours mean
+nothing else; a hollow marker is a draw not in the calibration; aqua marks the rows the rig's picker keeps as culture;
+grey and black are everything else; lamp-off periods are shaded and power cuts hatched; errors are
+(fit − Cary) / Cary. Each figure's description below is its caption draft.
+
 - **`stroke`**: one burst of column-run-2 (12-06 02:46), whole and one stroke of it, with the rows the rig's picker
   keeps (`rig/pi/rig.py`, column-run-2's analysis settings). In one stroke the tube holds air, the draw brings the
   meniscus past the beam, culture stands in the beam, and the return empties it. The burst was chosen from the four
   best by a fixed score (`extras.stroke_candidates`: regular stroke periods and rows near the air and culture levels)
-  as the most regular by eye. The air level here is 421, half the clear water's 843.
+  as the most regular by eye. The grey band is the picker's air window (370-470). The air level here is 421, half the
+  clear water's 843.
 - **`burst_stall`**: column-run-1's normal burst at 11-10 09:04 (`ok`) beside the first burst after the stall,
   11-15 08:34, which swings by less than 100 counts and reads `no_motion`.
 - **`december`**: the 12-16/17 bench series through column-run-2's cleaned line: its power law (OD = 5.75 A^0.71), the
   residuals (−16 to +11 %), and the step per mV from its eight lamp flips against attenuation.
-- **`reassembly`**: the DI clear reading through five rebuilds of the line (mean 857.4, sd 4.9 counts between rebuilds).
-- **`syringe`**: breakaway and glide force for new, used and wiped syringes, five presses each, on a scale.
+- **`reassembly`**: the DI clear reading through five rebuilds of the line: each burst, each rebuild's median, and the
+  mean ± 1 sd of the medians (857.4 ± 4.9 counts).
+- **`syringe`**: breakaway and glide force (gf, log scale) for two new syringes and for used and wiped ones, five
+  presses each, pressed by hand onto a scale. "Bench refit" is the syringe used through the 12-16 to 12-19 bench work.
 
 ## Rules
 

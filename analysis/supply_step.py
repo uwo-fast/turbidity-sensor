@@ -138,28 +138,32 @@ def main():
     print("\nbench flips, 12-16/17 (the rate data.py corrects with): " +
           ", ".join(f"A {a:.3f}: {r:.3f}" for a, r in D.bench_flips()) + " counts/mV")
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 3.0), gridspec_kw={"wspace": 0.35})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 3.1), gridspec_kw={"wspace": 0.35})
     lv = np.linspace(450, 860, 50)
     for r, (ev, ev_c, sd, sd_c) in res.items():
-        c = style.RUN_COLOR[r]
-        ax1.scatter([e["level"] for e in ev], [e["jump"] / e["dv"] for e in ev], s=16, color=c, edgecolor="white",
-                    linewidth=0.6, label=f"Column-run-{r}", zorder=3)
-        ax2.scatter([e["dv"] for e in ev], [e["jump"] for e in ev], s=14, facecolor="none", edgecolor=c, linewidth=0.9,
-                    zorder=3)
-        ax2.scatter([e["dv"] for e in ev_c], [e["jump"] for e in ev_c], s=14, color=c, edgecolor="white", linewidth=0.6,
-                    zorder=3)
+        c, m = style.RUN_COLOR[r], style.RUN_MARKER[r]
+        ax1.scatter([e["level"] for e in ev], [e["jump"] / e["dv"] for e in ev], s=18, marker=m, color=c,
+                    label=style.RUN_NAME[r], zorder=3)
+        ax2.scatter([e["dv"] for e in ev], [e["jump"] for e in ev], s=22, marker="x", color=c, linewidth=0.9, zorder=3)
+        ax2.scatter([e["dv"] for e in ev_c], [e["jump"] for e in ev_c], s=18, marker=m, color=c, zorder=3)
+    a1, _, s1, a1_c, _ = control_a1()
+    ax2.scatter([e["dv"] for e in a1_c], [e["jump"] for e in a1_c], s=18, marker="^", color=style.GREY, zorder=3)
     ax1.plot(lv, a + b * lv, color=style.INK2, linewidth=1.2, label="Fit, both runs")
     ax1.set_xlabel("Reading at the step (counts)")
     ax1.set_ylabel("Step per supply change (counts/mV)")
-    ax1.legend(loc="upper left")
-    ax1.set_title("a", loc="left", fontweight="bold")
+    ax1.legend(loc="lower left")
+    style.panel(ax1, "a")
+    scatter = st.mean(sd_c for _, _, _, sd_c in res.values())
+    ax2.axhspan(-2 * scatter, 2 * scatter, color="#f2f2f2", linewidth=0, zorder=0)
     ax2.axhline(0, color=style.INK2, linewidth=0.6)
     ax2.set_xlabel("Supply change at the step (mV)")
     ax2.set_ylabel("Step in the reading (counts)")
-    ax2.set_title("b", loc="left", fontweight="bold")
-    ax2.scatter([], [], s=14, facecolor="none", edgecolor=style.INK2, label="As logged")
-    ax2.scatter([], [], s=14, color=style.INK2, label="Corrected to 4700 mV")
-    ax2.legend(loc="upper left")
+    style.panel(ax2, "b")
+    ax2.scatter([], [], s=22, marker="x", color=style.INK2, label="As logged (culture head)")
+    ax2.scatter([], [], s=18, marker="o", color=style.INK2, label="Corrected to 4700 mV")
+    ax2.scatter([], [], s=18, marker="^", color=style.GREY, label="Control head A1 in DI, corrected")
+    ax2.add_patch(plt.Rectangle((0, 0), 0, 0, color="#f2f2f2", label=f"±2 × burst scatter ({2 * scatter:.1f} counts)"))
+    ax2.legend(loc="upper center", bbox_to_anchor=(0.43, 1.0), fontsize=6.5)
     print("\nfigure:", style.save(fig, "supply_step"))
 
 

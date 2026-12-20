@@ -121,20 +121,19 @@ def main():
         print(f"  observed, October curve on column-run-{r}: median |err| {100 * st.median(abs(x) for x in e):.1f} %, "
               f"rms {100 * math.sqrt(st.mean(x * x for x in e)):.1f} %")
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 3.0), gridspec_kw={"wspace": 0.3}, sharey=True)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 3.0), gridspec_kw={"wspace": 0.12}, sharey=True)
     for r, ds in draws.items():
-        c = style.RUN_COLOR[r]
-        kw = dict(s=18, color=c, edgecolor="white", linewidth=0.6, zorder=3, label=f"Column-run-{r}")
+        kw = dict(s=20, marker=style.RUN_MARKER[r], color=style.RUN_COLOR[r], zorder=3, label=style.RUN_NAME[r])
         ax1.scatter([(d.t - RUN_START[r]).total_seconds() / 86400 for d in ds], [ratio(d, curve) for d in ds], **kw)
         ax2.scatter([d.od for d in ds], [ratio(d, curve) for d in ds], **kw)
     for ax in (ax1, ax2):
         ax.axhline(1, color=style.INK2, linewidth=0.8)
-    ax1.set_xlabel("Days since inoculation (run 2) or test start (run 1)")
-    ax1.set_ylabel("Attenuation / October curve's")
+    ax1.set_xlabel("Days from the start: inoculation (column-run-2),\nthe growth test, 11-08 10:20 (column-run-1)")
+    ax1.set_ylabel("Attenuation ÷ the October curve's\nat the same OD")
     ax2.set_xlabel("Cary OD750")
     ax1.legend(loc="upper right")
-    ax1.set_title("a", loc="left", fontweight="bold")
-    ax2.set_title("b", loc="left", fontweight="bold")
+    style.panel(ax1, "a")
+    style.panel(ax2, "b")
     print("\nfigure:", style.save(fig, "october_transfer"))
 
 

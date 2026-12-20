@@ -107,31 +107,30 @@ def stroke_candidates():
     return sorted(scored, reverse=True)
 
 
+KEPT = style.AQUA  # rows the picker keeps as culture: not a run colour
+
+
 def stroke():
     bid = "1796543182"  # 12-06 02:46, one of the four best by stroke_candidates and the most regular by eye
     v = burst_values("2026-11-30/rig-data/algae-run-2", bid)
     culture, air, sample, air_level, verdict = classify(v, RUN2_LEVELS)
     t = np.arange(len(v)) * ROW_S
-    fig, (a, b) = plt.subplots(2, 1, figsize=(7.2, 5.2), gridspec_kw={"hspace": 0.35, "height_ratios": [1, 1.15]})
+    band = (RUN2_LEVELS["air_reference"] - RUN2_LEVELS["near_air"], RUN2_LEVELS["air_reference"] + RUN2_LEVELS["near_air"])
+    fig, (a, b) = plt.subplots(2, 1, figsize=(7.2, 5.4), gridspec_kw={"hspace": 0.45, "height_ratios": [1, 1.15]})
+    fig.subplots_adjust(top=0.86)
     for ax in (a, b):
-        ax.axhspan(RUN2_LEVELS["air_reference"] - RUN2_LEVELS["near_air"],
-                   RUN2_LEVELS["air_reference"] + RUN2_LEVELS["near_air"], color="#f2f2f2", linewidth=0, zorder=0)
+        ax.axhspan(*band, color="#f2f2f2", linewidth=0, zorder=0)
         ax.axhline(D.CLEAR[2], color=style.INK2, linewidth=0.8, linestyle=(0, (4, 3)))
         ax.plot(t, v, color=style.INK2, linewidth=0.7, zorder=2)
         for s0, s1 in culture:
-            ax.plot(t[s0:s1], v[s0:s1], color=style.ORANGE, linewidth=1.6, zorder=3)
+            ax.plot(t[s0:s1], v[s0:s1], color=KEPT, linewidth=1.8, zorder=3)
         for s0, s1 in air:
-            ax.plot(t[s0:s1], v[s0:s1], color=style.BLUE, linewidth=1.6, zorder=3)
-        ax.axhline(sample, color=style.ORANGE, linewidth=0.8, linestyle=(0, (1, 2)))
+            ax.plot(t[s0:s1], v[s0:s1], color=style.INK, linewidth=1.8, zorder=3)
+        ax.axhline(sample, color=KEPT, linewidth=0.8, linestyle=(0, (1, 2)))
         ax.set_ylabel("Reading (counts)")
         ax.set_ylim(0, 900)
     a.set_xlabel("Time in the burst (s)")
-    a.text(t[-1], D.CLEAR[2] + 12, f"clear water through this line, {D.CLEAR[2]:.0f}", ha="right", fontsize=7,
-           color=style.INK2)
-    a.text(t[-1] / 2, 700, f"reading: median of the culture stretches, {sample:.0f} ({verdict})", ha="center",
-           fontsize=7, color=style.INK)
-    a.set_title(f"a   one burst, 18.5 s, column-run-2, 12-06 02:46: {len(culture)} culture and {len(air)} air "
-                f"stretches", loc="left", fontsize=9)
+    style.panel(a, "a")
 
     # one stroke: consecutive stretches of one kind form a phase; the first culture phase between two air phases is the
     # stroke, and the zones between the phases are the draw and the return
@@ -156,35 +155,39 @@ def stroke():
                              (c0, c1, 700, "culture in the beam"), (c1, a1, 720, "return"),
                              (a1, hi - 1, 490, "air in the tube")):
         b.text((t[x0] + t[x1]) / 2, y, label, ha="center", va="bottom", fontsize=7, color=style.INK)
-    b.text(t[hi - 1], D.CLEAR[2] + 12, f"clear water, {D.CLEAR[2]:.0f}", ha="right", fontsize=7, color=style.INK2)
     b.set_xlabel("Time in the burst (s)")
-    b.set_title(f"b   one stroke of it: one crank turn, {t[a1] - t[a0]:.1f} s from air to air", loc="left", fontsize=9)
-    b.plot([], [], color=style.ORANGE, linewidth=1.6, label="Culture stretch, kept")
-    b.plot([], [], color=style.BLUE, linewidth=1.6, label=f"Air stretch, air level {air_level:.0f}")
-    b.plot([], [], color=style.INK2, linewidth=0.7, label="Every row, 50 Hz")
-    b.legend(loc="lower center", fontsize=7, ncol=3)
+    style.panel(b, "b")
+    handles = [plt.Line2D([], [], color=KEPT, linewidth=1.8), plt.Line2D([], [], color=style.INK, linewidth=1.8),
+               plt.Line2D([], [], color=style.INK2, linewidth=0.7),
+               plt.Line2D([], [], color=KEPT, linewidth=0.8, linestyle=(0, (1, 2))),
+               plt.Line2D([], [], color=style.INK2, linewidth=0.8, linestyle=(0, (4, 3))),
+               plt.Rectangle((0, 0), 1, 1, color="#f2f2f2")]
+    labels = ["Culture, kept by the picker", f"Air, level {air_level:.0f}", "Every row, 50 Hz",
+              f"Reading: median of the kept rows, {sample:.0f}", f"Clear water through this line, {D.CLEAR[2]:.0f}",
+              f"Picker's air window, {band[0]:.0f}-{band[1]:.0f}"]
+    fig.legend(handles, labels, loc="upper center", ncol=3, fontsize=7, bbox_to_anchor=(0.5, 1.0))
     return style.save(fig, "stroke")
 
 
 def burst_stall():
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.0), sharey=True, gridspec_kw={"wspace": 0.08})
-    for ax, (bid, title) in zip(axes, (("1794319441", "a   normal burst, 11-10 09:04"),
-                                         ("1794749641", "b   first burst after the stall, 11-15 08:34"))):
+    for ax, letter, bid in zip(axes, "ab", ("1794319441", "1794749641")):
         v = burst_values("2026-11-05/rig-data/algae-run-1c", bid)
-        culture, air, sample, _, verdict = classify(v, RUN1_LEVELS)
+        culture, _, _, _, verdict = classify(v, RUN1_LEVELS)
         t = np.arange(len(v)) * ROW_S
-        ax.axhspan(RUN1_LEVELS["air_reference"] - RUN1_LEVELS["near_air"],
-                   RUN1_LEVELS["air_reference"] + RUN1_LEVELS["near_air"], color="#f2f2f2", linewidth=0, zorder=0)
         ax.plot(t, v, color=style.INK2, linewidth=0.7)
         for s0, s1 in culture if verdict in ("ok", "thin") else ():  # no_motion: no reading is used
-            ax.plot(t[s0:s1], v[s0:s1], color=style.ORANGE, linewidth=1.6)
-        ax.set_title(f"{title}: {verdict}", loc="left", fontsize=9)
+            ax.plot(t[s0:s1], v[s0:s1], color=KEPT, linewidth=1.8)
+        ax.text(0.98, 0.97, f"verdict {verdict}; swing {max(v) - min(v):.0f} counts", transform=ax.transAxes,
+                ha="right", va="top", fontsize=7, color=style.INK,
+                bbox=dict(facecolor="white", edgecolor="none", pad=1.5))
         ax.set_xlabel("Time in the burst (s)")
-        ax.set_ylim(0, 950)
+        ax.set_ylim(0, 1000)
+        style.panel(ax, letter)
     axes[0].set_ylabel("Reading (counts)")
-    axes[1].plot([], [], color=style.ORANGE, linewidth=1.6, label="Culture stretch, kept")
+    axes[1].plot([], [], color=KEPT, linewidth=1.8, label="Culture, kept by the picker")
     axes[1].plot([], [], color=style.INK2, linewidth=0.7, label="Every row, 50 Hz")
-    axes[1].legend(loc="lower right", fontsize=7)
+    axes[1].legend(loc="center right", fontsize=7)
     return style.save(fig, "burst_stall")
 
 
@@ -193,25 +196,25 @@ def december():
     A = np.array([D.attenuation(p[2], clear["on"]) for p in pts])
     od = np.array([p[1] for p in pts])
     k, p = D.december_curve("on")
-    fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.2, 2.6), gridspec_kw={"wspace": 0.45})
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.2, 2.7), gridspec_kw={"wspace": 0.5})
+    kw = dict(s=20, marker="D", color=style.AQUA, zorder=3)
     x = np.linspace(A.min() * 0.8, A.max() * 1.05, 100)
-    a.plot(x, k * x ** p, color=style.BLUE, linewidth=1.5)
-    a.scatter(A, od, s=18, color=style.BLUE, edgecolor="white", linewidth=0.6, zorder=3)
-    a.set_xlabel("Attenuation A")
+    a.plot(x, k * x ** p, color=style.INK2, linewidth=1.2, label=f"OD = {k:.2f} A$^{{{p:.2f}}}$")
+    a.scatter(A, od, **kw)
+    a.set_xlabel("Attenuation A = −ln(reading / clear)")
     a.set_ylabel("Cary OD750")
-    a.set_title(f"a   OD = {k:.2f} A$^{{{p:.2f}}}$", loc="left", fontsize=9)
+    a.legend(loc="upper left", fontsize=7)
     b.axhline(0, color=style.INK2, linewidth=0.6)
-    b.scatter(od, 100 * (k * A ** p / od - 1), s=18, color=style.BLUE, edgecolor="white", linewidth=0.6, zorder=3)
+    b.scatter(od, 100 * (k * A ** p / od - 1), **kw)
     b.set_xlabel("Cary OD750")
-    b.set_ylabel("Residual (%)")
-    b.set_title("b   residuals", loc="left", fontsize=9)
+    b.set_ylabel(style.ERR_LABEL)
     f = D.bench_flips()
-    c.scatter([a_ for a_, _ in f], [r for _, r in f], s=18, color=style.ORANGE, edgecolor="white", linewidth=0.6,
-              zorder=3)
+    c.scatter([a_ for a_, _ in f], [r for _, r in f], **kw)
     c.set_xlabel("Attenuation A")
-    c.set_ylabel("Step per supply change (counts/mV)")
-    c.set_title("c   lamp flips", loc="left", fontsize=9)
+    c.set_ylabel("Step (counts/mV)")
     c.set_ylim(0, None)
+    for ax, letter in zip((a, b, c), "abc"):
+        style.panel(ax, letter)
     return style.save(fig, "december")
 
 
@@ -234,41 +237,52 @@ def reassembly():
             use = use[1:]  # the line was still settling in round 1's first burst (figures/reassembly.py)
         lv = [float(r["sample_level"]) for r in use]
         medians.append(st.median(lv))
-        ax.scatter([i] * len(lv), lv, s=14, facecolor="white", edgecolor=style.BLUE, linewidth=0.9, zorder=3)
-        ax.plot([i - 0.2, i + 0.2], [medians[-1]] * 2, color=style.BLUE, linewidth=2, zorder=4)
+        ax.scatter([i] * len(lv), lv, s=10, color=style.GREY, zorder=3, label="One burst" if i == 1 else None)
+        ax.plot([i - 0.2, i + 0.2], [medians[-1]] * 2, color=style.INK, linewidth=2, zorder=4,
+                label="Median of the rebuild" if i == 1 else None)
     m, sd = st.mean(medians), st.stdev(medians)
-    ax.axhspan(m - sd, m + sd, color="#f2f2f2", linewidth=0, zorder=0)
+    ax.axhspan(m - sd, m + sd, color="#f2f2f2", linewidth=0, zorder=0, label="Mean ± 1 sd of the medians")
     ax.axhline(m, color=style.INK2, linewidth=0.8)
     ax.set_xticks(range(1, len(spans) + 1))
     ax.set_xlabel("Rebuild")
     ax.set_ylabel("Clear reading, DI (counts)")
-    ax.set_title(f"mean {m:.1f}, sd {sd:.1f} counts ({100 * sd / m:.2f} %) between rebuilds", loc="left", fontsize=9)
+    ax.legend(loc="upper right", fontsize=7)
     return style.save(fig, "reassembly")
 
 
 def syringe():
     rs = D.rows(D.BENCH / "2026-11-30/syringe-forces-2026-12-19.csv")
-    groups = [("New", lambda r: r["unit"].startswith("new")),
-              ("Run 1\nused", lambda r: r["unit"] == "column-run-1" and r["condition"] == "as used"),
-              ("Run 1\nwiped", lambda r: r["unit"] == "column-run-1" and r["condition"] == "cleaned"),
-              ("Bench\nused", lambda r: r["unit"] == "bench-refit" and r["condition"] == "as used"),
-              ("Bench\nwiped", lambda r: r["unit"] == "bench-refit" and r["condition"] == "cleaned"),
-              ("Run 2\nused", lambda r: r["unit"] == "column-run-2" and r["condition"] == "as used"),
-              ("Run 2\nwiped", lambda r: r["unit"] == "column-run-2" and r["condition"] == "cleaned")]
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.0), sharey=True, gridspec_kw={"wspace": 0.08})
+    groups = [("New A", lambda r: r["unit"] == "new-a"), ("New B", lambda r: r["unit"] == "new-b"),
+              ("Column-run-1 used", lambda r: r["unit"] == "column-run-1" and r["condition"] == "as used"),
+              ("Column-run-1 wiped", lambda r: r["unit"] == "column-run-1" and r["condition"] == "cleaned"),
+              ("Bench refit used", lambda r: r["unit"] == "bench-refit" and r["condition"] == "as used"),
+              ("Bench refit wiped", lambda r: r["unit"] == "bench-refit" and r["condition"] == "cleaned"),
+              ("Column-run-2 used", lambda r: r["unit"] == "column-run-2" and r["condition"] == "as used"),
+              ("Column-run-2 wiped", lambda r: r["unit"] == "column-run-2" and r["condition"] == "cleaned")]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.2), sharey=True, gridspec_kw={"wspace": 0.08})
     for i, (name, f) in enumerate(groups):
         g = [r for r in rs if f(r)]
+        assert len(g) == 5, name
         static = [float(r["static_g"]) for r in g]
         glide = [(float(r["dynamic_lower_g"]) + float(r["dynamic_upper_g"])) / 2 for r in g]
         for ax, vals in ((a, static), (b, glide)):
-            ax.scatter([i] * len(vals), vals, s=14, facecolor="white", edgecolor=style.BLUE, linewidth=0.9, zorder=3)
-            ax.plot([i - 0.25, i + 0.25], [st.median(vals)] * 2, color=style.BLUE, linewidth=2, zorder=4)
-    for ax, title in ((a, "a   breakaway (static)"), (b, "b   glide (midpoint of the range held)")):
+            ax.scatter([i] * len(vals), vals, s=10, color=style.GREY, zorder=3)
+            ax.plot([i - 0.25, i + 0.25], [st.median(vals)] * 2, color=style.INK, linewidth=2, zorder=4)
+    from matplotlib.ticker import FixedLocator, NullFormatter, ScalarFormatter
+    for ax, letter in ((a, "a"), (b, "b")):
         ax.set_yscale("log")
+        ax.yaxis.set_major_locator(FixedLocator([100, 200, 300, 500, 1000, 2000]))
+        ax.yaxis.set_major_formatter(ScalarFormatter())
+        ax.yaxis.set_minor_formatter(NullFormatter())
         ax.set_xticks(range(len(groups)))
-        ax.set_xticklabels([n for n, _ in groups], fontsize=7)
-        ax.set_title(title, loc="left", fontsize=9)
-    a.set_ylabel("Force on a scale (g), five presses each")
+        ax.set_xticklabels([n for n, _ in groups], fontsize=7, rotation=40, ha="right", rotation_mode="anchor")
+        style.panel(ax, letter)
+    a.set_ylabel("Force (gf, log scale)")
+    a.text(0.02, 0.97, "breakaway", transform=a.transAxes, va="top", fontsize=8)
+    b.text(0.02, 0.97, "glide, midpoint of the range held", transform=b.transAxes, va="top", fontsize=8)
+    b.scatter([], [], s=10, color=style.GREY, label="One press")
+    b.plot([], [], color=style.INK, linewidth=2, label="Median of five")
+    b.legend(loc="lower right", fontsize=7)
     return style.save(fig, "syringe")
 
 
