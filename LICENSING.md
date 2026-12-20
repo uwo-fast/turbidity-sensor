@@ -31,6 +31,8 @@ of licensing.
 | `hardware/`, except `hardware/sampler-case/` — geometry (STL) generated from that source | `CERN-OHL-S-2.0` |
 | `hardware/sampler-case/` — the sampler case's source, and geometry generated from it | `GPL-3.0-or-later` |
 | `data/` — bench captures, their notes and photos, and the calibration sets | `CC-BY-4.0`, except as listed under [Third-party components](#third-party-components) |
+| `analysis/` — scripts | `GPL-3.0-or-later` |
+| `analysis/figures/` — figures generated from `data/` | `CC-BY-4.0` |
 | `docs/` | see below, except as listed under [Third-party components](#third-party-components) |
 
 Add a row to the table above for each new top-level directory.
