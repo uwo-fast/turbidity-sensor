@@ -107,6 +107,7 @@ Same rig as run 1 (`../2026-11-05/notes.md`), with new printed parts.
     0.3054 and 0.3086 (mean 0.3070). The methods now agree within 1 %. The first 1:1 pair was off,
     most likely in pipetting, and is excluded.
   - **Start anchor: OD750 0.31 at 22:35,** against the burst at 22:31:41 (829.8).
+  - Entered in `cary-od750.csv` on 12-19 as the 1:1 re-read (0.1527, 0.1543; 0.3070).
 
 ## Run
 
